@@ -1,0 +1,9 @@
+uuid: 97674630-d061-4495-b00a-a7246aecc098
+langcode: en
+status: true
+dependencies: {  }
+id: operario
+label: Operario
+weight: 7
+is_admin: false
+permissions: {  }

@@ -1,0 +1,9 @@
+uuid: 8d75ea1f-fc84-447f-9911-6b37edeebd59
+langcode: en
+status: true
+dependencies: {  }
+id: gestor
+label: 'Gestor/Administrador Medio'
+weight: 4
+is_admin: false
+permissions: {  }

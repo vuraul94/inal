@@ -1,0 +1,14 @@
+uuid: 1c7d0891-25d9-4604-8771-d990c3d237b5
+langcode: en
+status: true
+dependencies:
+  config:
+    - user.role.gestor
+  module:
+    - user
+id: user_add_role_action.gestor
+label: 'Add the Gestor/Administrador Medio role to the selected user(s)'
+type: user
+plugin: user_add_role_action
+configuration:
+  rid: gestor

@@ -1,0 +1,14 @@
+uuid: 999cfc9d-7bae-436b-9cf4-984c9e184386
+langcode: en
+status: true
+dependencies:
+  config:
+    - user.role.regente
+  module:
+    - user
+id: user_add_role_action.regente
+label: 'Add the Regente (Ingeniero de Alimentos) role to the selected user(s)'
+type: user
+plugin: user_add_role_action
+configuration:
+  rid: regente

@@ -1,0 +1,103 @@
+<?php
+
+/**
+ * @file
+ * Install, update and uninstall functions for the MCP Support module.
+ */
+
+use Drupal\field\Entity\FieldStorageConfig;
+use Drupal\field\Entity\FieldConfig;
+
+/**
+ * Create custom fields for user entity.
+ */
+function mcp_support_update_8001() {
+  // Create field storage for assigned sede.
+  if (!FieldStorageConfig::loadByName('user', 'field_assigned_sede')) {
+    FieldStorageConfig::create([
+      'field_name' => 'field_assigned_sede',
+      'entity_type' => 'user',
+      'type' => 'entity_reference',
+      'cardinality' => 1,
+      'settings' => [
+        'target_type' => 'node',
+      ],
+    ])->save();
+  }
+
+  // Create field instance for assigned sede.
+  if (!FieldConfig::loadByName('user', 'user', 'field_assigned_sede')) {
+    FieldConfig::create([
+      'field_name' => 'field_assigned_sede',
+      'entity_type' => 'user',
+      'bundle' => 'user',
+      'label' => 'Sede Asignada',
+      'description' => 'La sede a la que está asignado este usuario',
+      'required' => FALSE,
+      'settings' => [
+        'handler' => 'default:node',
+        'handler_settings' => [
+          'target_bundles' => ['sede'],
+        ],
+      ],
+    ])->save();
+  }
+
+  // Create field storage for created by.
+  if (!FieldStorageConfig::loadByName('user', 'field_created_by')) {
+    FieldStorageConfig::create([
+      'field_name' => 'field_created_by',
+      'entity_type' => 'user',
+      'type' => 'entity_reference',
+      'cardinality' => 1,
+      'settings' => [
+        'target_type' => 'user',
+      ],
+    ])->save();
+  }
+
+  // Create field instance for created by.
+  if (!FieldConfig::loadByName('user', 'user', 'field_created_by')) {
+    FieldConfig::create([
+      'field_name' => 'field_created_by',
+      'entity_type' => 'user',
+      'bundle' => 'user',
+      'label' => 'Creado Por',
+      'description' => 'Usuario que creó este registro',
+      'required' => FALSE,
+      'settings' => [
+        'handler' => 'default:user',
+      ],
+    ])->save();
+  }
+
+  // Create field storage for created by on node (sede).
+  if (!FieldStorageConfig::loadByName('node', 'field_created_by')) {
+    FieldStorageConfig::create([
+      'field_name' => 'field_created_by',
+      'entity_type' => 'node',
+      'type' => 'entity_reference',
+      'cardinality' => 1,
+      'settings' => [
+        'target_type' => 'user',
+      ],
+    ])->save();
+  }
+
+  // Create field instance for created by on sede nodes.
+  if (!FieldConfig::loadByName('node', 'sede', 'field_created_by')) {
+    FieldConfig::create([
+      'field_name' => 'field_created_by',
+      'entity_type' => 'node',
+      'bundle' => 'sede',
+      'label' => 'Creado Por',
+      'description' => 'Usuario que creó esta sede',
+      'required' => FALSE,
+      'settings' => [
+        'handler' => 'default:user',
+      ],
+    ])->save();
+  }
+
+  return 'Custom fields for user and sede entities have been created.';
+}

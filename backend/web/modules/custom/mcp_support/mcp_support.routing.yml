@@ -1,0 +1,107 @@
+mcp_support.api.status:
+  path: '/api/mcp/status'
+  defaults:
+    _controller: '\Drupal\mcp_support\Controller\McpController::status'
+  requirements:
+    _permission: 'access content'
+  methods: [GET]
+
+mcp_support.api.schema:
+  path: '/api/mcp/schema'
+  defaults:
+    _controller: '\Drupal\mcp_support\Controller\McpController::schema'
+  requirements:
+    _permission: 'access content'
+  methods: [GET]
+
+mcp_support.api.entities:
+  path: '/api/mcp/entities/{entity_type}'
+  defaults:
+    _controller: '\Drupal\mcp_support\Controller\McpController::entities'
+  requirements:
+    _permission: 'access content'
+  methods: [GET]
+  options:
+    parameters:
+      entity_type:
+        type: string
+
+mcp_support.api.login:
+  path: '/api/auth/login'
+  defaults:
+    _controller: '\Drupal\mcp_support\Controller\AuthController::login'
+  requirements:
+    _access: 'TRUE'
+  methods: [POST, OPTIONS]
+
+mcp_support.api.logout:
+  path: '/api/auth/logout'
+  defaults:
+    _controller: '\Drupal\mcp_support\Controller\AuthController::logout'
+  requirements:
+    _access: 'TRUE'
+  methods: [POST, OPTIONS]
+
+mcp_support.api.user:
+  path: '/api/auth/user'
+  defaults:
+    _controller: '\Drupal\mcp_support\Controller\AuthController::currentUser'
+  requirements:
+    _access: 'TRUE'
+  methods: [GET]
+
+mcp_support.api.users_get:
+  path: '/api/users'
+  defaults:
+    _controller: '\Drupal\mcp_support\Controller\McpController::users'
+  requirements:
+    _access: 'TRUE'
+  methods: [GET]
+
+mcp_support.api.users_post:
+  path: '/api/users'
+  defaults:
+    _controller: '\Drupal\mcp_support\Controller\McpController::createUser'
+  requirements:
+    _access: 'TRUE'
+  methods: [POST]
+
+mcp_support.api.sedes_get:
+  path: '/api/sedes'
+  defaults:
+    _controller: '\Drupal\mcp_support\Controller\McpController::sedes'
+  requirements:
+    _access: 'TRUE'
+  methods: [GET]
+
+mcp_support.api.sedes_post:
+  path: '/api/sedes'
+  defaults:
+    _controller: '\Drupal\mcp_support\Controller\McpController::createSede'
+  requirements:
+    _access: 'TRUE'
+  methods: [POST]
+
+mcp_support.api.sedes_by_id:
+  path: '/api/sedes/{id}'
+  defaults:
+    _controller: '\Drupal\mcp_support\Controller\McpController::sedeById'
+  requirements:
+    _access: 'TRUE'
+  methods: [GET, PUT, DELETE]
+  options:
+    parameters:
+      id:
+        type: string
+
+mcp_support.api.users_by_id:
+  path: '/api/users/{id}'
+  defaults:
+    _controller: '\Drupal\mcp_support\Controller\McpController::userById'
+  requirements:
+    _access: 'TRUE'
+  methods: [GET, PUT, DELETE]
+  options:
+    parameters:
+      id:
+        type: string

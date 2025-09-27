@@ -1,0 +1,9 @@
+uuid: ba805950-e290-4dd9-9f9b-8db5a619abd9
+langcode: en
+status: true
+dependencies: {  }
+id: regente
+label: 'Regente (Ingeniero de Alimentos)'
+weight: 5
+is_admin: false
+permissions: {  }

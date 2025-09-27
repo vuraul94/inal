@@ -1,0 +1,14 @@
+uuid: f7dcde02-2690-4e63-89d8-f62a90f4be9e
+langcode: en
+status: true
+dependencies:
+  config:
+    - user.role.operario
+  module:
+    - user
+id: user_add_role_action.operario
+label: 'Add the Operario role to the selected user(s)'
+type: user
+plugin: user_add_role_action
+configuration:
+  rid: operario

@@ -1,0 +1,14 @@
+uuid: ec109f27-4a46-42a7-9c6c-3ebcf10f06b3
+langcode: en
+status: true
+dependencies:
+  config:
+    - user.role.gestor
+  module:
+    - user
+id: user_remove_role_action.gestor
+label: 'Remove the Gestor/Administrador Medio role from the selected user(s)'
+type: user
+plugin: user_remove_role_action
+configuration:
+  rid: gestor

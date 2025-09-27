@@ -1,0 +1,114 @@
+@import "tailwindcss";
+
+/* Custom CSS variables for brand colors */
+@theme {
+  --color-brand-green: #8BC34A;
+  --color-brand-orange: #FF9800;
+  --color-brand-light-green: #C8E6C9;
+  --color-brand-dark-green: #689F38;
+  
+  --color-status-pending: #FF5722;
+  --color-status-completed: #4CAF50;
+  --color-status-in-progress: #2196F3;
+  
+  --font-family-sans: 'Inter', system-ui, sans-serif;
+  
+  --shadow-card: 0 2px 4px rgba(0, 0, 0, 0.1);
+  --shadow-card-hover: 0 4px 8px rgba(0, 0, 0, 0.15);
+  
+  --border-radius-card: 8px;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-family-sans);
+  }
+  
+  body {
+    background-color: #f9fafb;
+    color: #111827;
+    margin: 0;
+    font-feature-settings: 'cv03', 'cv04', 'cv11';
+  }
+  
+  * {
+    box-sizing: border-box;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    background-color: var(--color-brand-green);
+    color: white;
+    font-weight: 500;
+    padding: 0.5rem 1rem;
+    border-radius: 0.5rem;
+    transition: background-color 0.2s;
+  }
+  
+  .btn-primary:hover {
+    background-color: var(--color-brand-dark-green);
+  }
+  
+  .btn-secondary {
+    background-color: #e5e7eb;
+    color: #374151;
+    font-weight: 500;
+    padding: 0.5rem 1rem;
+    border-radius: 0.5rem;
+    transition: background-color 0.2s;
+  }
+  
+  .btn-secondary:hover {
+    background-color: #d1d5db;
+  }
+  
+  .card {
+    background-color: white;
+    border-radius: var(--border-radius-card);
+    box-shadow: var(--shadow-card);
+    transition: box-shadow 0.2s;
+  }
+  
+  .card:hover {
+    box-shadow: var(--shadow-card-hover);
+  }
+  
+  .form-input {
+    width: 100%;
+    padding: 0.5rem 0.75rem;
+    border: 1px solid #d1d5db;
+    border-radius: 0.5rem;
+    outline: none;
+  }
+  
+  .form-input:focus {
+    ring: 2px;
+    ring-color: var(--color-brand-green);
+    border-color: transparent;
+  }
+  
+  .status-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.125rem 0.625rem;
+    border-radius: 9999px;
+    font-size: 0.75rem;
+    font-weight: 500;
+  }
+  
+  .status-pending {
+    background-color: #fee2e2;
+    color: #991b1b;
+  }
+  
+  .status-completed {
+    background-color: #dcfce7;
+    color: #166534;
+  }
+  
+  .status-in-progress {
+    background-color: #dbeafe;
+    color: #1d4ed8;
+  }
+}

@@ -1,0 +1,10 @@
+langcode: en
+status: true
+dependencies: {  }
+name: Sede
+type: sede
+description: 'Representa una sede o ubicación de la empresa (planta, almacén, centro de distribución, etc.)'
+help: ''
+new_revision: true
+preview_mode: 1
+display_submitted: false

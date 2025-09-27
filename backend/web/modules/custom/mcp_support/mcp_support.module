@@ -1,0 +1,32 @@
+<?php
+
+/**
+ * @file
+ * Contains mcp_support.module.
+ */
+
+use Drupal\Core\Routing\RouteMatchInterface;
+
+/**
+ * Implements hook_help().
+ */
+function mcp_support_help($route_name, RouteMatchInterface $route_match) {
+  switch ($route_name) {
+    case 'help.page.mcp_support':
+      $output = '';
+      $output .= '<h3>' . t('About') . '</h3>';
+      $output .= '<p>' . t('MCP Support module provides Model Context Protocol support for Claude integration with the Innovación Alimentaria application.') . '</p>';
+      return $output;
+
+    default:
+  }
+}
+
+/**
+ * Implements hook_jsonapi_entity_filter_access().
+ */
+function mcp_support_jsonapi_entity_filter_access(\Drupal\jsonapi\ResourceType\ResourceType $resource_type, \Drupal\Core\Session\AccountInterface $account) {
+  // Allow MCP access to public content types
+  $allowed_types = ['user', 'node', 'taxonomy_term'];
+  return in_array($resource_type->getEntityTypeId(), $allowed_types);
+}

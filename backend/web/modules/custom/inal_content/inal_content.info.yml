@@ -1,0 +1,9 @@
+name: 'Innovación Alimentaria Content'
+type: module
+description: 'Content types and fields for the food innovation application'
+package: 'Custom'
+core_version_requirement: ^11
+dependencies:
+  - drupal:node
+  - drupal:field
+  - drupal:user

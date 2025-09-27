@@ -1,0 +1,9 @@
+uuid: df1f3b2e-8c0e-4b59-becd-2032379f2fb7
+langcode: en
+status: true
+dependencies: {  }
+id: supervisor
+label: Supervisor
+weight: 6
+is_admin: false
+permissions: {  }

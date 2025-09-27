@@ -1,0 +1,14 @@
+uuid: 3f77e03f-9102-4b87-9f05-e4fb3267b25a
+langcode: en
+status: true
+dependencies:
+  config:
+    - user.role.operario
+  module:
+    - user
+id: user_remove_role_action.operario
+label: 'Remove the Operario role from the selected user(s)'
+type: user
+plugin: user_remove_role_action
+configuration:
+  rid: operario

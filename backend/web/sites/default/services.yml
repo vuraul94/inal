@@ -1,0 +1,38 @@
+parameters:
+  # CORS configuration for the React frontend
+  cors.config:
+    enabled: true
+    allowedHeaders: ['x-csrf-token','authorization','content-type','accept','origin','x-requested-with', 'access-control-allow-origin','x-allowed-header','*']
+    allowedMethods: ['*']
+    allowedOrigins: ['http://localhost:3000', 'http://localhost:5173', 'https://innovacion-alimentaria.local']
+    allowedOriginsPatterns: []
+    allowCredentials: true
+    exposedHeaders: false
+    maxAge: false
+    supportsCredentials: false
+  session.storage.options:
+    # Default ini options for sessions.
+    gc_probability: 1
+    gc_divisor: 100
+    gc_maxlifetime: 200000
+    cookie_lifetime: 2000000
+    sid_length: 48
+    sid_bits_per_character: 6
+  # Trusted host configuration.
+  trusted_host_patterns:
+    - '^innovacion-alimentaria\.ddev\.site$'
+    - '^localhost$'
+  twig.config:
+    debug: false
+    auto_reload: null
+    cache: true
+  renderer.config:
+    required_cache_contexts: ['languages:language_interface', 'theme', 'user.permissions']
+    auto_placeholder_conditions:
+      max-age: 0
+      contexts: ['session', 'user']
+      tags: []
+services:
+  cors:
+    class: Asm89\Stack\Cors
+    arguments: ['@http_kernel', '%cors.config%']
