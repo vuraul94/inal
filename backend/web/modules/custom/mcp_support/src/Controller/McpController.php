@@ -204,6 +204,8 @@ class McpController extends ControllerBase {
           ? $sede->get('field_sede_direccion')->value : '',
         'telefono' => $sede->hasField('field_sede_telefono') && !$sede->get('field_sede_telefono')->isEmpty()
           ? $sede->get('field_sede_telefono')->value : '',
+        'logo' => $sede->hasField('field_sede_logo') && !$sede->get('field_sede_logo')->isEmpty()
+          ? file_create_url($sede->get('field_sede_logo')->entity->getFileUri()) : null,
         'userCount' => $assigned_user_count,
         'createdBy' => $sede->hasField('field_created_by') && !$sede->get('field_created_by')->isEmpty()
           ? $sede->get('field_created_by')->target_id : $sede->getOwnerId(),
@@ -256,6 +258,7 @@ class McpController extends ControllerBase {
           'codigo' => $data['codigo'],
           'direccion' => $data['direccion'] ?? '',
           'telefono' => $data['telefono'] ?? '',
+          'logo' => null, // Logo can be uploaded later via PUT
           'createdAt' => date('c', $node->getCreatedTime()),
           'updatedAt' => date('c', $node->getChangedTime()),
         ]
@@ -293,6 +296,8 @@ class McpController extends ControllerBase {
             ? $node->get('field_sede_direccion')->value : '',
           'telefono' => $node->hasField('field_sede_telefono') && !$node->get('field_sede_telefono')->isEmpty()
             ? $node->get('field_sede_telefono')->value : '',
+          'logo' => $node->hasField('field_sede_logo') && !$node->get('field_sede_logo')->isEmpty()
+            ? file_create_url($node->get('field_sede_logo')->entity->getFileUri()) : null,
           'createdAt' => date('c', $node->getCreatedTime()),
           'updatedAt' => date('c', $node->getChangedTime()),
         ]
@@ -332,6 +337,8 @@ class McpController extends ControllerBase {
               ? $node->get('field_sede_direccion')->value : '',
             'telefono' => $node->hasField('field_sede_telefono') && !$node->get('field_sede_telefono')->isEmpty()
               ? $node->get('field_sede_telefono')->value : '',
+            'logo' => $node->hasField('field_sede_logo') && !$node->get('field_sede_logo')->isEmpty()
+              ? file_create_url($node->get('field_sede_logo')->entity->getFileUri()) : null,
             'createdAt' => date('c', $node->getCreatedTime()),
             'updatedAt' => date('c', $node->getChangedTime()),
           ]
@@ -341,10 +348,27 @@ class McpController extends ControllerBase {
       }
     }
 
-    // Handle DELETE for deleting sede
+    // Handle DELETE for soft deleting sede
     if ($request->isMethod('DELETE')) {
+      $data = json_decode($request->getContent(), TRUE);
+
+      // Verify password
+      if (empty($data['password'])) {
+        return new JsonResponse(['error' => 'Password confirmation is required'], 400);
+      }
+
+      // Check current user password
+      $current_user_entity = User::load($current_user->id());
+      $password_checker = \Drupal::service('password');
+      if (!$password_checker->check($data['password'], $current_user_entity->getPassword())) {
+        return new JsonResponse(['error' => 'Invalid password'], 401);
+      }
+
       try {
-        $node->delete();
+        // Soft delete: unpublish instead of actually deleting
+        $node->setUnpublished();
+        $node->save();
+
         return new JsonResponse(['success' => true, 'message' => 'Sede deleted successfully']);
       } catch (\Exception $e) {
         return new JsonResponse(['error' => 'Failed to delete sede: ' . $e->getMessage()], 500);
@@ -476,7 +500,8 @@ class McpController extends ControllerBase {
 
       try {
         if (!empty($data['name'])) {
-          $user->setDisplayName($data['name']);
+          // For Drupal users, update the username (machine name)
+          $user->set('name', $data['name']);
         }
         if (!empty($data['email'])) {
           $user->setEmail($data['email']);
@@ -490,6 +515,14 @@ class McpController extends ControllerBase {
             $user->set('field_assigned_sede', null);
           } else {
             $user->set('field_assigned_sede', $data['assigned_sede']);
+          }
+        }
+        // Handle user status (active/blocked)
+        if (isset($data['isActive'])) {
+          if ($data['isActive']) {
+            $user->activate();
+          } else {
+            $user->block();
           }
         }
 
@@ -516,10 +549,27 @@ class McpController extends ControllerBase {
       }
     }
 
-    // Handle DELETE for deleting user
+    // Handle DELETE for soft deleting user
     if ($request->isMethod('DELETE')) {
+      $data = json_decode($request->getContent(), TRUE);
+
+      // Verify password
+      if (empty($data['password'])) {
+        return new JsonResponse(['error' => 'Password confirmation is required'], 400);
+      }
+
+      // Check current user password
+      $current_user_entity = User::load($current_user->id());
+      $password_checker = \Drupal::service('password');
+      if (!$password_checker->check($data['password'], $current_user_entity->getPassword())) {
+        return new JsonResponse(['error' => 'Invalid password'], 401);
+      }
+
       try {
-        $user->delete();
+        // Soft delete: deactivate user instead of actually deleting
+        $user->block();
+        $user->save();
+
         return new JsonResponse(['success' => true, 'message' => 'User deleted successfully']);
       } catch (\Exception $e) {
         return new JsonResponse(['error' => 'Failed to delete user: ' . $e->getMessage()], 500);

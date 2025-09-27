@@ -101,3 +101,65 @@ function mcp_support_update_8001() {
 
   return 'Custom fields for user and sede entities have been created.';
 }
+
+/**
+ * Add logo image field to sede content type.
+ */
+function mcp_support_update_8002() {
+  // Create field storage for logo image.
+  if (!FieldStorageConfig::loadByName('node', 'field_sede_logo')) {
+    FieldStorageConfig::create([
+      'field_name' => 'field_sede_logo',
+      'entity_type' => 'node',
+      'type' => 'image',
+      'cardinality' => 1,
+      'settings' => [
+        'uri_scheme' => 'public',
+        'default_image' => [
+          'uuid' => NULL,
+          'alt' => '',
+          'title' => '',
+          'width' => NULL,
+          'height' => NULL,
+        ],
+        'target_type' => 'file',
+        'display_field' => FALSE,
+        'display_default' => FALSE,
+      ],
+    ])->save();
+  }
+
+  // Create field instance for logo image on sede nodes.
+  if (!FieldConfig::loadByName('node', 'sede', 'field_sede_logo')) {
+    FieldConfig::create([
+      'field_name' => 'field_sede_logo',
+      'entity_type' => 'node',
+      'bundle' => 'sede',
+      'label' => 'Logo de la Sede',
+      'description' => 'Logo o imagen representativa de la sede',
+      'required' => FALSE,
+      'settings' => [
+        'file_directory' => 'sede-logos',
+        'file_extensions' => 'png gif jpg jpeg svg',
+        'max_filesize' => '2 MB',
+        'max_resolution' => '800x600',
+        'min_resolution' => '100x100',
+        'alt_field' => TRUE,
+        'alt_field_required' => TRUE,
+        'title_field' => FALSE,
+        'title_field_required' => FALSE,
+        'default_image' => [
+          'uuid' => NULL,
+          'alt' => '',
+          'title' => '',
+          'width' => NULL,
+          'height' => NULL,
+        ],
+        'handler' => 'default:file',
+        'handler_settings' => [],
+      ],
+    ])->save();
+  }
+
+  return 'Logo image field has been added to sede content type.';
+}
