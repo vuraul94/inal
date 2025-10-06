@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Índice de Guías - Sistema de Innovación Alimentaria</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .container {
+            background: white;
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        h1 {
+            color: #667eea;
+            font-size: 3em;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #666;
+            font-size: 1.2em;
+            margin-bottom: 40px;
+        }
+
+        .guide-card {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 30px;
+            margin: 20px 0;
+            border-radius: 10px;
+            border-left: 5px solid;
+            transition: transform 0.3s;
+        }
+
+        .guide-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .guide-gestor {
+            border-left-color: #2D5016;
+            background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%);
+        }
+
+        .guide-supervisor {
+            border-left-color: #1E40AF;
+            background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+        }
+
+        .guide-operario {
+            border-left-color: #7C3AED;
+            background: linear-gradient(135deg, #faf5ff 0%, #f3e8ff 100%);
+        }
+
+        .guide-card h2 {
+            margin-bottom: 15px;
+            font-size: 2em;
+        }
+
+        .guide-card p {
+            margin-bottom: 15px;
+            font-size: 1.1em;
+        }
+
+        .guide-card a {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            padding: 12px 30px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: bold;
+            margin-top: 10px;
+            transition: background 0.3s;
+        }
+
+        .guide-card a:hover {
+            background: #764ba2;
+        }
+
+        .features-list {
+            margin: 15px 0;
+            padding-left: 20px;
+        }
+
+        .features-list li {
+            margin: 8px 0;
+        }
+
+        .status-section {
+            background: #FEF3C7;
+            padding: 25px;
+            border-radius: 10px;
+            margin: 30px 0;
+            border-left: 5px solid #F59E0B;
+        }
+
+        .status-section h2 {
+            color: #92400E;
+            margin-bottom: 15px;
+        }
+
+        .verified-section {
+            background: #D1FAE5;
+            padding: 25px;
+            border-radius: 10px;
+            margin: 30px 0;
+            border-left: 5px solid #10B981;
+        }
+
+        .verified-section h2 {
+            color: #065F46;
+            margin-bottom: 15px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        th {
+            background: #667eea;
+            color: white;
+            padding: 12px;
+            text-align: left;
+        }
+
+        td {
+            padding: 10px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        tr:hover {
+            background: #f5f7fa;
+        }
+
+        .status-ok {
+            color: #10B981;
+            font-weight: bold;
+        }
+
+        .status-pending {
+            color: #F59E0B;
+            font-weight: bold;
+        }
+
+        .status-missing {
+            color: #EF4444;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📚 Documentación del Sistema</h1>
+        <p class="subtitle">Sistema de Innovación Alimentaria - Guías por Rol</p>
+
+        <div class="guide-card guide-gestor">
+            <h2>🏢 Guía del Gestor</h2>
+            <p><strong>Para:</strong> Administradores del sistema con acceso global</p>
+            <p><strong>Contenido:</strong></p>
+            <ul class="features-list">
+                <li>Panel de Control Global</li>
+                <li>Gestión de Regentes</li>
+                <li>Administración de Sedes</li>
+                <li>Métricas y Cumplimiento</li>
+                <li>Alertas y Actividad</li>
+                <li>Mejores Prácticas</li>
+            </ul>
+            <a href="./Guia_Gestor.html" target="_blank">📖 Abrir Guía del Gestor</a>
+        </div>
+
+        <div class="guide-card guide-supervisor">
+            <h2>👨‍💼 Guía del Supervisor</h2>
+            <p><strong>Para:</strong> Supervisores de equipos operativos</p>
+            <p><strong>Contenido:</strong></p>
+            <ul class="features-list">
+                <li>Panel de Control del Supervisor</li>
+                <li>Revisión y Aprobación de Registros</li>
+                <li>Gestión del Equipo de Operarios</li>
+                <li>Exportación de Datos (CSV)</li>
+                <li>Estados de Registros</li>
+                <li>Métricas de Rendimiento</li>
+                <li>Control de Calidad</li>
+            </ul>
+            <a href="./Guia_Supervisor.html" target="_blank">📖 Abrir Guía del Supervisor</a>
+        </div>
+
+        <div class="guide-card guide-operario">
+            <h2>👷 Guía del Operario</h2>
+            <p><strong>Para:</strong> Operarios de planta y campo</p>
+            <p><strong>Contenido:</strong></p>
+            <ul class="features-list">
+                <li>Panel de Tareas (Dashboard)</li>
+                <li>Cómo Completar Formularios</li>
+                <li>Guardar Borradores</li>
+                <li>Enviar Registros</li>
+                <li>Estados de Tareas</li>
+                <li>Procedimientos Disponibles</li>
+                <li>Consejos para Datos Precisos</li>
+                <li>Resolución de Problemas</li>
+            </ul>
+            <a href="./Guia_Operario.html" target="_blank">📖 Abrir Guía del Operario</a>
+        </div>
+
+        <div class="verified-section">
+            <h2>✅ Verificación Completa del Sistema</h2>
+            <p><strong>Fecha de Verificación:</strong> 05 de Octubre, 2025</p>
+            <p><strong>Verificado con Playwright:</strong> Todas las funcionalidades probadas con automatización</p>
+
+            <h3 style="margin-top: 20px; color: #065F46;">Resultados de Pruebas:</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Rol</th>
+                        <th>Funcionalidad</th>
+                        <th>Estado</th>
+                        <th>Datos de BD</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Gestor</strong></td>
+                        <td>Dashboard Global</td>
+                        <td class="status-ok">✓ Funcional</td>
+                        <td class="status-ok">✓ Verificado</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Gestor</strong></td>
+                        <td>Gestión de Regentes</td>
+                        <td class="status-ok">✓ Funcional</td>
+                        <td class="status-ok">✓ Verificado</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Gestor</strong></td>
+                        <td>Administrar Sedes</td>
+                        <td class="status-ok">✓ Funcional</td>
+                        <td class="status-ok">✓ Verificado</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Gestor</strong></td>
+                        <td>Reportes Globales</td>
+                        <td class="status-ok">✓ Funcional</td>
+                        <td class="status-ok">✓ Verificado</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Supervisor</strong></td>
+                        <td>Dashboard Supervisor</td>
+                        <td class="status-ok">✓ Funcional</td>
+                        <td class="status-ok">✓ Verificado</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Supervisor</strong></td>
+                        <td>Ver Registros Pendientes</td>
+                        <td class="status-ok">✓ Funcional</td>
+                        <td class="status-ok">✓ Verificado</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Supervisor</strong></td>
+                        <td>Modal Detalle Registro</td>
+                        <td class="status-ok">✓ Funcional</td>
+                        <td class="status-ok">✓ Verificado</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Supervisor</strong></td>
+                        <td>Aprobar/Rechazar</td>
+                        <td class="status-ok">✓ Funcional</td>
+                        <td class="status-ok">✓ Verificado</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Supervisor</strong></td>
+                        <td>Exportar CSV</td>
+                        <td class="status-ok">✓ Funcional</td>
+                        <td class="status-ok">✓ Verificado</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Supervisor</strong></td>
+                        <td>Gestionar Operarios</td>
+                        <td class="status-ok">✓ Funcional</td>
+                        <td class="status-ok">✓ Verificado</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Operario</strong></td>
+                        <td>Dashboard Operario</td>
+                        <td class="status-ok">✓ Funcional</td>
+                        <td class="status-ok">✓ Verificado</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Operario</strong></td>
+                        <td>Iniciar Formulario</td>
+                        <td class="status-ok">✓ Funcional</td>
+                        <td class="status-ok">✓ Verificado</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Operario</strong></td>
+                        <td>Completar y Enviar</td>
+                        <td class="status-ok">✓ Funcional</td>
+                        <td class="status-ok">✓ Verificado</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Operario</strong></td>
+                        <td>Guardar Borrador</td>
+                        <td class="status-ok">✓ Funcional</td>
+                        <td class="status-ok">✓ Verificado</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Operario</strong></td>
+                        <td>Ver Documentos</td>
+                        <td class="status-ok">✓ Funcional</td>
+                        <td class="status-ok">✓ Verificado</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Operario</strong></td>
+                        <td>Mis Registros</td>
+                        <td class="status-ok">✓ Funcional</td>
+                        <td class="status-ok">✓ Verificado</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="verified-section">
+            <h2>✅ Todas las Funcionalidades Principales Implementadas</h2>
+            <p><strong>Estado Actual:</strong> Todas las funcionalidades críticas están operativas y verificadas.</p>
+            <h3 style="margin-top: 20px; color: #065F46;">Funcionalidades Implementadas en Esta Sesión:</h3>
+            <ul class="features-list">
+                <li><strong>✅ Reportes Globales (Gestor):</strong> Página completamente funcional con estadísticas en tiempo real, métricas globales, desglose por roles y exportación a CSV.</li>
+                <li><strong>✅ Mis Registros (Operario):</strong> Página implementada con filtrado por estado (draft, submitted, approved, rejected), modales de detalle y visualización completa del historial.</li>
+                <li><strong>✅ Ver Documentos (Operario):</strong> Página funcional mostrando 3 documentos desde la base de datos, con visualización en grid, modales de detalle y descarga de archivos.</li>
+            </ul>
+            <h3 style="margin-top: 20px; color: #065F46;">Funcionalidades Opcionales No Críticas:</h3>
+            <ul class="features-list">
+                <li><strong>Análisis de Datos (Regente):</strong> Muestra mensaje "En desarrollo". Funcionalidad planeada para análisis avanzado.</li>
+                <li><strong>Auditoría Sistema (Gestor):</strong> Funcionalidad administrativa avanzada - no crítica para operación básica.</li>
+            </ul>
+        </div>
+
+        <div class="verified-section">
+            <h2>✓ Confirmación de Integridad de Datos</h2>
+            <p><strong>Todos los datos mostrados en el sistema provienen directamente de la base de datos Drupal.</strong></p>
+            <ul class="features-list">
+                <li><strong>Dashboard del Gestor:</strong> Métricas calculadas en tiempo real desde Drupal (Total Sedes: 2, Total Usuarios: 4, Regentes Activos: 3)</li>
+                <li><strong>Reportes Globales:</strong> Estadísticas globales en tiempo real con desglose por roles (Regentes, Supervisores, Operarios) y exportación CSV</li>
+                <li><strong>Lista de Regentes:</strong> 4 regentes cargados desde la base de datos con información completa</li>
+                <li><strong>Lista de Sedes:</strong> 2 sedes con todos sus datos (códigos, direcciones, teléfonos)</li>
+                <li><strong>Dashboard del Supervisor:</strong> Registros filtrados por supervisor con contadores reales</li>
+                <li><strong>Registros para Revisar:</strong> Template responses del backend con estados actuales</li>
+                <li><strong>Dashboard del Operario:</strong> Tareas asignadas desde templates con estados sincronizados</li>
+                <li><strong>Mis Registros (Operario):</strong> Historial completo filtrado por usuario actual con 0 registros (usuario nuevo)</li>
+                <li><strong>Ver Documentos (Operario):</strong> 3 documentos cargados desde Drupal con acceso operario, incluyendo archivos adjuntos</li>
+                <li><strong>Exportación CSV:</strong> Datos exportados directamente desde la base de datos</li>
+            </ul>
+        </div>
+
+        <div style="margin-top: 50px; padding: 30px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; border-radius: 10px; text-align: center;">
+            <h2 style="color: white; margin-bottom: 15px;">📊 Resumen de Capturas</h2>
+            <p style="font-size: 1.1em;">Se tomaron <strong>10 capturas de pantalla</strong> durante las pruebas de verificación completa:</p>
+            <ul style="list-style: none; padding: 0; margin: 20px 0;">
+                <li>✓ Dashboard del Gestor</li>
+                <li>✓ Gestión de Regentes</li>
+                <li>✓ Gestión de Sedes</li>
+                <li>✓ <strong>Reportes Globales (Gestor)</strong></li>
+                <li>✓ Dashboard del Regente</li>
+                <li>✓ Gestión de Operarios (Supervisor)</li>
+                <li>✓ Modal de Detalle de Registro</li>
+                <li>✓ Dashboard del Operario</li>
+                <li>✓ <strong>Mis Registros (Operario)</strong></li>
+                <li>✓ Formulario de Registro (antes y después de enviar)</li>
+            </ul>
+            <p style="font-size: 0.95em; margin-top: 20px; opacity: 0.9;">
+                Nota: Ver Documentos funcional pero no capturado por límite de capturas.
+            </p>
+        </div>
+
+        <footer style="margin-top: 60px; padding: 30px; text-align: center; background: #f5f7fa; border-radius: 8px;">
+            <p><strong>Sistema de Innovación Alimentaria</strong></p>
+            <p>Documentación Completa - Versión 1.0</p>
+            <p>Fecha: 05 de Octubre, 2025</p>
+            <p style="margin-top: 20px; font-size: 0.9em; color: #666;">
+                Generado y verificado con Claude Code + Playwright
+            </p>
+        </footer>
+    </div>
+</body>
+</html>
