@@ -299,7 +299,7 @@ export default function GestorDashboard() {
 
           <button
             className="btn-secondary flex items-center justify-center space-x-2 py-3"
-            onClick={() => alert('Funcionalidad de auditoría próximamente')}
+            onClick={() => navigate('/auditoria')}
           >
             <Search size={16} />
             <span>Auditoría Sistema</span>

@@ -13,6 +13,8 @@ import SedesManagement from './pages/SedesManagement'
 import ReportesGlobales from './pages/ReportesGlobales'
 import MisRegistros from './pages/MisRegistros'
 import OperatorDocuments from './pages/OperatorDocuments'
+import AnalisisDatos from './pages/AnalisisDatos'
+import AuditoriaSistema from './pages/AuditoriaSistema'
 import DashboardPage from './pages/DashboardPage'
 import Templates from './pages/Templates'
 import OperatorsManagement from './pages/OperatorsManagement'
@@ -71,12 +73,13 @@ function App() {
         <Route path="/regentes" element={user?.role === 'gestor' ? <RegentesManagement /> : <Navigate to="/dashboard" />} />
         <Route path="/sedes" element={user?.role === 'gestor' ? <SedesManagement /> : <Navigate to="/dashboard" />} />
         <Route path="/reportes" element={user?.role === 'gestor' ? <ReportesGlobales /> : <Navigate to="/dashboard" />} />
+        <Route path="/auditoria" element={user?.role === 'gestor' ? <AuditoriaSistema /> : <Navigate to="/dashboard" />} />
 
         {/* Regente routes */}
         <Route path="/documentos" element={user?.role === 'regente' || user?.role === 'operario' ? (user?.role === 'regente' ? <DocumentManagement /> : <OperatorDocuments />) : <Navigate to="/dashboard" />} />
         <Route path="/supervisores" element={user?.role === 'regente' ? <SupervisorManagement /> : <Navigate to="/dashboard" />} />
         <Route path="/plantillas" element={user?.role === 'regente' ? <Templates /> : <Navigate to="/dashboard" />} />
-        <Route path="/analisis" element={user?.role === 'regente' ? <div>Análisis de Datos - En desarrollo</div> : <Navigate to="/dashboard" />} />
+        <Route path="/analisis" element={user?.role === 'regente' ? <AnalisisDatos /> : <Navigate to="/dashboard" />} />
 
         {/* Supervisor routes */}
         <Route path="/operarios" element={user?.role === 'supervisor' ? <OperatorsManagement /> : <Navigate to="/dashboard" />} />
