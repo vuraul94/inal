@@ -1,0 +1,21 @@
+uuid: a9e86789-7b96-427a-8512-00f340837e31
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_created_by
+    - node.type.documento
+id: node.documento.field_created_by
+field_name: field_created_by
+entity_type: node
+bundle: documento
+label: 'Creado Por'
+description: 'Usuario que creó este documento'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:user'
+  handler_settings: {  }
+field_type: entity_reference

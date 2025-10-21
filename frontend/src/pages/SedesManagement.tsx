@@ -13,6 +13,8 @@ import {
 } from 'lucide-react'
 import { sedesApi } from '../services/api'
 import { useAuth } from '../contexts/AuthContext'
+import PasswordConfirmModal from '../components/PasswordConfirmModal'
+import EditSedeModal from '../components/EditSedeModal'
 
 interface Sede {
   id: string
@@ -33,6 +35,10 @@ export default function SedesManagement() {
   const [isLoading, setIsLoading] = useState(true)
   const [apiError, setApiError] = useState('')
   const [createLoading, setCreateLoading] = useState(false)
+  const [showDeleteModal, setShowDeleteModal] = useState(false)
+  const [sedeToDelete, setSedeToDelete] = useState<Sede | null>(null)
+  const [showEditModal, setShowEditModal] = useState(false)
+  const [sedeToEdit, setSedeToEdit] = useState<Sede | null>(null)
 
   const { logout } = useAuth()
 
@@ -88,9 +94,50 @@ export default function SedesManagement() {
     )
   }
 
-  const handleDeleteSede = (id: string) => {
-    if (confirm('¿Está seguro de que desea eliminar esta sede?')) {
-      setSedes(sedes.filter(s => s.id !== id))
+  const handleDeleteClick = (sede: Sede) => {
+    setSedeToDelete(sede)
+    setShowDeleteModal(true)
+  }
+
+  const handleDeleteConfirm = async (password: string) => {
+    if (!sedeToDelete) return
+
+    try {
+      await sedesApi.deleteSede(sedeToDelete.id, password)
+
+      // Remove sede from local state (frontend delete)
+      setSedes(sedes.filter(s => s.id !== sedeToDelete.id))
+
+      setShowDeleteModal(false)
+      setSedeToDelete(null)
+      setApiError('')
+    } catch (error: any) {
+      throw error // Let the modal handle the error display
+    }
+  }
+
+  const handleEditClick = (sede: Sede) => {
+    setSedeToEdit(sede)
+    setShowEditModal(true)
+  }
+
+  const handleEditSave = async (sedeData: { name?: string; codigo?: string; direccion?: string; telefono?: string }) => {
+    if (!sedeToEdit) return
+
+    try {
+      const response = await sedesApi.updateSede(sedeToEdit.id, sedeData)
+
+      if (response.success) {
+        // Update sede in local state
+        const updatedSede = response.sede
+        setSedes(sedes.map(s => s.id === sedeToEdit.id ? updatedSede : s))
+
+        setShowEditModal(false)
+        setSedeToEdit(null)
+        setApiError('')
+      }
+    } catch (error: any) {
+      throw error // Let the modal handle the error display
     }
   }
 
@@ -266,14 +313,16 @@ export default function SedesManagement() {
                   <td className="px-6 py-4 text-sm font-medium">
                     <div className="flex items-center space-x-2">
                       <button
-                        onClick={() => setEditingSede(sede)}
+                        onClick={() => handleEditClick(sede)}
                         className="text-brand-green hover:text-brand-dark-green"
+                        title="Editar sede"
                       >
                         <Edit size={16} />
                       </button>
                       <button
-                        onClick={() => handleDeleteSede(sede.id)}
+                        onClick={() => handleDeleteClick(sede)}
                         className="text-red-600 hover:text-red-800"
+                        title="Eliminar sede"
                       >
                         <Trash2 size={16} />
                       </button>
@@ -316,8 +365,8 @@ export default function SedesManagement() {
 
       {/* Add Sede Modal */}
       {showAddModal && (
-        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
-          <div className="bg-white rounded-lg p-6 w-full max-w-md">
+        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-[9999] modal-overlay">
+          <div className="bg-white rounded-lg p-6 w-full max-w-md modal-content">
             <div className="flex items-center justify-between mb-4">
               <h3 className="text-lg font-semibold">Crear Nueva Sede</h3>
               <button
@@ -412,6 +461,31 @@ export default function SedesManagement() {
           </div>
         </div>
       )}
+
+      {/* Delete Confirmation Modal */}
+      <PasswordConfirmModal
+        isOpen={showDeleteModal}
+        onClose={() => {
+          setShowDeleteModal(false)
+          setSedeToDelete(null)
+        }}
+        onConfirm={handleDeleteConfirm}
+        title="Eliminar Sede"
+        message="Esta acción no se puede deshacer. La sede será ocultada del sistema."
+        itemName={sedeToDelete?.name || ''}
+      />
+
+      {/* Edit Sede Modal */}
+      <EditSedeModal
+        isOpen={showEditModal}
+        onClose={() => {
+          setShowEditModal(false)
+          setSedeToEdit(null)
+        }}
+        onSave={handleEditSave}
+        sede={sedeToEdit}
+      />
+
     </div>
   )
 }

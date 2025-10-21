@@ -1,0 +1,22 @@
+uuid: 6af8d54f-5034-4576-a384-f9c42241e10a
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_document_body
+    - node.type.documento
+  module:
+    - text
+id: node.documento.field_document_body
+field_name: field_document_body
+entity_type: node
+bundle: documento
+label: 'Contenido del Documento'
+description: 'Contenido principal del documento con editor WYSIWYG'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  allowed_formats: {  }
+field_type: text_long

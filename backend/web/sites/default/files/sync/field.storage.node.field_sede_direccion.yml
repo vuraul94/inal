@@ -1,0 +1,21 @@
+uuid: ff2ebf80-99ed-4e60-a8ff-7e611b485151
+langcode: en
+status: true
+dependencies:
+  module:
+    - node
+_core:
+  default_config_hash: hvMPKJfK8lqGEzwkq4Kx9YTTpt-GFxhi9TboEwJfcI4
+id: node.field_sede_direccion
+field_name: field_sede_direccion
+entity_type: node
+type: string_long
+settings:
+  case_sensitive: false
+module: core
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

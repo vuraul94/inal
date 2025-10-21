@@ -1,0 +1,11 @@
+uuid: 51554c74-8aa1-419f-93de-a63eb2d1c201
+langcode: en
+status: true
+dependencies: {  }
+name: 'Respuesta de Plantilla'
+type: respuesta_plantilla
+description: 'Respuestas llenadas por los operarios basadas en las plantillas'
+help: null
+new_revision: true
+preview_mode: 1
+display_submitted: true

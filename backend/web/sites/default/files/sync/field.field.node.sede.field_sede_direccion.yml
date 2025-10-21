@@ -1,0 +1,21 @@
+uuid: b724df1d-e348-4b7f-97b5-525bf6bc22ff
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_sede_direccion
+    - node.type.sede
+_core:
+  default_config_hash: lrM3d4VBuLQRV255Hx2lqPwMK7OiLfxrnAlbFVd-Zs0
+id: node.sede.field_sede_direccion
+field_name: field_sede_direccion
+entity_type: node
+bundle: sede
+label: Dirección
+description: 'Dirección completa de la sede'
+required: true
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string_long

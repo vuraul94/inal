@@ -1,0 +1,23 @@
+uuid: b02b2394-dbba-42ca-b0c4-3396daedae4a
+langcode: en
+status: true
+dependencies:
+  module:
+    - node
+_core:
+  default_config_hash: zaYXK47aGgUfV6Rv1YAGK9IT39_Afpc2ouebaqc7eyo
+id: node.field_sede_codigo
+field_name: field_sede_codigo
+entity_type: node
+type: string
+settings:
+  max_length: 20
+  case_sensitive: false
+  is_ascii: false
+module: core
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

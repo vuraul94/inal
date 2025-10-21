@@ -1,0 +1,25 @@
+uuid: 967accf6-4cf3-4d50-9715-ffc4b5fce577
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_supervisor_access
+    - node.type.documento
+id: node.documento.field_supervisor_access
+field_name: field_supervisor_access
+entity_type: node
+bundle: documento
+label: 'Supervisores con Acceso'
+description: 'Supervisores que pueden acceder a este documento'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:user'
+  handler_settings:
+    filter:
+      type: role
+      role:
+        supervisor: supervisor
+field_type: entity_reference

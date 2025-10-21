@@ -1,0 +1,25 @@
+uuid: d8b48373-0b27-4ec9-acb9-c67d104baea0
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_supervisor_access
+    - node.type.plantilla
+id: node.plantilla.field_supervisor_access
+field_name: field_supervisor_access
+entity_type: node
+bundle: plantilla
+label: 'Supervisores con Acceso'
+description: 'Supervisores que pueden asignar esta plantilla'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:user'
+  handler_settings:
+    filter:
+      type: role
+      role:
+        supervisor: supervisor
+field_type: entity_reference

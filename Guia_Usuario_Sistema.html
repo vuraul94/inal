@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guía de Usuario - Sistema de Innovación Alimentaria</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .cover {
+            text-align: center;
+            padding: 100px 20px;
+            background: linear-gradient(135deg, #2D5016 0%, #4A7C2A 100%);
+            color: white;
+            margin-bottom: 40px;
+            border-radius: 10px;
+        }
+
+        .cover h1 {
+            font-size: 3em;
+            margin-bottom: 20px;
+        }
+
+        .cover h2 {
+            font-size: 1.8em;
+            margin-bottom: 30px;
+            font-weight: 300;
+        }
+
+        .cover .date {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+
+        h2 {
+            color: #2D5016;
+            font-size: 2em;
+            margin-top: 40px;
+            margin-bottom: 20px;
+            border-bottom: 3px solid #2D5016;
+            padding-bottom: 10px;
+        }
+
+        h3 {
+            color: #4A7C2A;
+            font-size: 1.5em;
+            margin-top: 30px;
+            margin-bottom: 15px;
+        }
+
+        p {
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+
+        ul {
+            margin-left: 30px;
+            margin-bottom: 20px;
+        }
+
+        li {
+            margin-bottom: 10px;
+        }
+
+        .screenshot {
+            width: 100%;
+            max-width: 100%;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            margin: 20px 0;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .feature-box {
+            background: #f5f5f5;
+            padding: 20px;
+            border-left: 4px solid #2D5016;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 0.9em;
+            margin: 5px;
+        }
+
+        .status-pendiente {
+            background: #FEF3C7;
+            color: #92400E;
+        }
+
+        .status-borrador {
+            background: #E5E7EB;
+            color: #1F2937;
+        }
+
+        .status-enviado {
+            background: #DBEAFE;
+            color: #1E40AF;
+        }
+
+        .status-revisado {
+            background: #FEF3C7;
+            color: #92400E;
+        }
+
+        .status-aprobado {
+            background: #D1FAE5;
+            color: #065F46;
+        }
+
+        .status-rechazado {
+            background: #FEE2E2;
+            color: #991B1B;
+        }
+
+        .section {
+            page-break-inside: avoid;
+        }
+
+        @media print {
+            body {
+                max-width: 100%;
+            }
+
+            .cover {
+                page-break-after: always;
+            }
+
+            h2 {
+                page-break-after: avoid;
+            }
+
+            .screenshot {
+                page-break-inside: avoid;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="cover">
+        <h1>Guía de Usuario</h1>
+        <h2>Sistema de Innovación Alimentaria</h2>
+        <p class="date">Fecha: 05/10/2025</p>
+    </div>
+
+    <div class="section">
+        <h2>1. Introducción</h2>
+        <p>Este sistema permite la gestión de registros de calidad alimentaria, control de temperatura, limpieza y sanitización. El sistema cuenta con diferentes roles de usuario que permiten un flujo de trabajo eficiente y controlado.</p>
+
+        <div class="feature-box">
+            <h3>Roles del Sistema</h3>
+            <ul>
+                <li><strong>Operario:</strong> Completa formularios y registros asignados por su supervisor</li>
+                <li><strong>Supervisor:</strong> Revisa y aprueba los registros enviados por los operarios de su equipo</li>
+                <li><strong>Gestor:</strong> Administra usuarios, sedes y asignaciones</li>
+                <li><strong>Regente:</strong> Supervisa múltiples sedes y genera reportes generales</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>2. Panel de Supervisor</h2>
+        <p>El supervisor tiene acceso a herramientas de gestión de equipo, revisión de registros y exportación de datos.</p>
+
+        <h3>2.1 Gestión de Operarios</h3>
+        <p>El supervisor puede ver todos los operarios asignados a su equipo, monitorear su estado (activo/inactivo), tareas completadas y pendientes, y su última actividad en el sistema.</p>
+        <img src="./.playwright-mcp/supervisor_operarios_management.png" alt="Gestión de Operarios" class="screenshot">
+
+        <div class="feature-box">
+            <h3>Funcionalidades Disponibles:</h3>
+            <ul>
+                <li>Ver lista completa de operarios del equipo</li>
+                <li>Filtrar operarios por estado (activos/inactivos)</li>
+                <li>Buscar operarios por nombre o correo</li>
+                <li>Ver estadísticas de tareas por operario</li>
+                <li>Crear nuevos operarios</li>
+                <li>Editar información de operarios</li>
+            </ul>
+        </div>
+
+        <h3>2.2 Revisión de Registros</h3>
+        <p>Los supervisores pueden ver los detalles completos de cada registro enviado por los operarios. El sistema muestra toda la información capturada en el formulario, el operario que lo completó, la fecha y hora de envío, y el estado actual del registro.</p>
+        <img src="./.playwright-mcp/supervisor_response_detail_modal.png" alt="Detalle de Registro" class="screenshot">
+
+        <div class="feature-box">
+            <h3>Acciones de Revisión:</h3>
+            <ul>
+                <li><strong>Aprobar:</strong> Marca el registro como aprobado y válido</li>
+                <li><strong>Rechazar:</strong> Rechaza el registro para corrección</li>
+                <li><strong>Ver Historial:</strong> Consulta versiones anteriores del registro</li>
+            </ul>
+        </div>
+
+        <h3>2.3 Exportación de Datos</h3>
+        <p>Los supervisores pueden exportar todos los registros de su equipo a formato CSV para análisis en Excel u otras herramientas. El archivo incluye:</p>
+        <ul>
+            <li>ID del registro</li>
+            <li>Nombre de la plantilla</li>
+            <li>Operario que completó el registro</li>
+            <li>Estado actual del registro</li>
+            <li>Fecha de creación y última actualización</li>
+        </ul>
+    </div>
+
+    <div class="section">
+        <h2>3. Panel de Operario</h2>
+        <p>Los operarios pueden ver sus tareas asignadas, completar formularios y enviarlos para revisión del supervisor.</p>
+
+        <h3>3.1 Dashboard del Operario</h3>
+        <p>El dashboard del operario muestra un resumen visual de todas sus tareas, organizadas por estado. Incluye contadores de tareas totales, pendientes, borradores y enviadas. También muestra los procedimientos y documentos disponibles para consulta.</p>
+        <img src="./.playwright-mcp/operator_dashboard.png" alt="Dashboard del Operario" class="screenshot">
+
+        <div class="feature-box">
+            <h3>Información Mostrada:</h3>
+            <ul>
+                <li><strong>Total Tareas:</strong> Número total de tareas asignadas</li>
+                <li><strong>Pendientes:</strong> Tareas que aún no se han iniciado</li>
+                <li><strong>Borradores:</strong> Tareas guardadas pero no enviadas</li>
+                <li><strong>Enviados:</strong> Tareas completadas y enviadas al supervisor</li>
+            </ul>
+        </div>
+
+        <h3>3.2 Completar Formularios</h3>
+        <p>Al hacer clic en "Iniciar" en una tarea pendiente, el operario accede al formulario correspondiente. Los formularios son dinámicos y pueden incluir diferentes tipos de campos según la plantilla:</p>
+        <img src="./.playwright-mcp/operator_form_template.png" alt="Formulario de Registro" class="screenshot">
+
+        <div class="feature-box">
+            <h3>Tipos de Campos Disponibles:</h3>
+            <ul>
+                <li><strong>Texto:</strong> Para descripciones y observaciones</li>
+                <li><strong>Fecha:</strong> Para registrar fechas específicas</li>
+                <li><strong>Número:</strong> Para valores numéricos (temperatura, concentración, etc.)</li>
+                <li><strong>Checkbox:</strong> Para confirmaciones (verificaciones, conformidad, etc.)</li>
+                <li><strong>Área de texto:</strong> Para observaciones extensas</li>
+            </ul>
+        </div>
+
+        <h3>3.3 Confirmación de Envío</h3>
+        <p>Después de completar y enviar el formulario, el operario recibe una confirmación visual y el registro pasa automáticamente al supervisor para su revisión. El estado de la tarea se actualiza en el dashboard.</p>
+        <img src="./.playwright-mcp/operator_form_submitted.png" alt="Formulario Enviado" class="screenshot">
+
+        <div class="feature-box">
+            <h3>Opciones de Guardado:</h3>
+            <ul>
+                <li><strong>Guardar Borrador:</strong> Guarda el progreso sin enviar al supervisor</li>
+                <li><strong>Enviar Formulario:</strong> Completa el registro y lo envía para revisión</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>4. Estados de Registro</h2>
+        <p>El sistema maneja diferentes estados para los registros, permitiendo un seguimiento preciso del flujo de trabajo:</p>
+
+        <div class="feature-box">
+            <span class="status-badge status-pendiente">Pendiente</span>
+            <p>Tarea asignada al operario pero aún no iniciada</p>
+
+            <span class="status-badge status-borrador">Borrador</span>
+            <p>Formulario guardado por el operario sin enviar</p>
+
+            <span class="status-badge status-enviado">Enviado</span>
+            <p>Formulario completado y enviado para revisión del supervisor</p>
+
+            <span class="status-badge status-revisado">Revisado</span>
+            <p>Registro revisado por el supervisor (en proceso)</p>
+
+            <span class="status-badge status-aprobado">Aprobado</span>
+            <p>Registro aprobado y validado por el supervisor</p>
+
+            <span class="status-badge status-rechazado">Rechazado</span>
+            <p>Registro rechazado por el supervisor para corrección</p>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>5. Procedimientos y Documentos</h2>
+        <p>Los operarios tienen acceso directo a procedimientos estándar y documentos importantes desde su dashboard. Estos documentos pueden incluir:</p>
+        <ul>
+            <li>Manuales de procedimientos operativos</li>
+            <li>Guías de buenas prácticas de manufactura</li>
+            <li>Protocolos de limpieza y sanitización</li>
+            <li>Instrucciones de trabajo específicas</li>
+            <li>Fichas técnicas de productos</li>
+        </ul>
+    </div>
+
+    <div class="section">
+        <h2>6. Mejores Prácticas</h2>
+        <div class="feature-box">
+            <h3>Para Operarios:</h3>
+            <ul>
+                <li>Revisar las tareas pendientes diariamente</li>
+                <li>Completar los formularios con datos precisos y verificados</li>
+                <li>Guardar borradores si necesita interrumpir el trabajo</li>
+                <li>Consultar los procedimientos antes de realizar registros</li>
+                <li>Reportar cualquier anomalía en las observaciones</li>
+            </ul>
+
+            <h3>Para Supervisores:</h3>
+            <ul>
+                <li>Revisar los registros enviados regularmente</li>
+                <li>Proporcionar retroalimentación clara al rechazar registros</li>
+                <li>Exportar datos periódicamente para análisis</li>
+                <li>Monitorear la actividad del equipo</li>
+                <li>Verificar que los operarios completen las tareas a tiempo</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>7. Soporte y Contacto</h2>
+        <p>Para soporte técnico, preguntas sobre el uso del sistema o reportar problemas, contacte:</p>
+        <div class="feature-box">
+            <ul>
+                <li><strong>Administrador de Sede:</strong> Para consultas operativas y asignaciones</li>
+                <li><strong>Soporte Técnico:</strong> Para problemas de acceso o funcionamiento del sistema</li>
+                <li><strong>Gestor:</strong> Para cambios en permisos o configuración de usuarios</li>
+            </ul>
+        </div>
+    </div>
+
+    <footer style="margin-top: 60px; padding: 30px; text-align: center; background: #f5f5f5; border-radius: 8px;">
+        <p><strong>Generado automáticamente por el Sistema de Innovación Alimentaria</strong></p>
+        <p>© 2025 - Todos los derechos reservados</p>
+    </footer>
+</body>
+</html>

@@ -163,3 +163,426 @@ function mcp_support_update_8002() {
 
   return 'Logo image field has been added to sede content type.';
 }
+
+/**
+ * Update assigned_sede field to allow multiple values (regentes can be assigned to multiple sedes).
+ */
+function mcp_support_update_8003() {
+  // Update field storage for multiple sede assignments
+  $field_storage = FieldStorageConfig::loadByName('user', 'field_assigned_sede');
+  if ($field_storage) {
+    $field_storage->set('cardinality', -1); // -1 means unlimited
+    $field_storage->save();
+  }
+
+  // Update field configuration
+  $field_config = FieldConfig::loadByName('user', 'user', 'field_assigned_sede');
+  if ($field_config) {
+    $field_config->set('label', 'Sedes Asignadas');
+    $field_config->set('description', 'Sedes asignadas al usuario (regentes pueden tener múltiples sedes)');
+    $field_config->save();
+  }
+
+  return 'Updated assigned_sede field to support multiple values for regentes.';
+}
+
+/**
+ * Create document content type and fields.
+ */
+function mcp_support_update_8004() {
+  // Create document content type
+  $node_type = \Drupal\node\Entity\NodeType::create([
+    'type' => 'documento',
+    'name' => 'Documento',
+    'description' => 'Documentos con contenido WYSIWYG y archivos adjuntos',
+  ]);
+  $node_type->save();
+
+  // Create field storage for document body with WYSIWYG
+  if (!FieldStorageConfig::loadByName('node', 'field_document_body')) {
+    FieldStorageConfig::create([
+      'field_name' => 'field_document_body',
+      'entity_type' => 'node',
+      'type' => 'text_long',
+      'cardinality' => 1,
+    ])->save();
+  }
+
+  // Create field instance for document body
+  if (!FieldConfig::loadByName('node', 'documento', 'field_document_body')) {
+    FieldConfig::create([
+      'field_name' => 'field_document_body',
+      'entity_type' => 'node',
+      'bundle' => 'documento',
+      'label' => 'Contenido del Documento',
+      'description' => 'Contenido principal del documento con editor WYSIWYG',
+      'required' => FALSE,
+      'settings' => [
+        'display_summary' => TRUE,
+      ],
+    ])->save();
+  }
+
+  // Create field storage for document attachments
+  if (!FieldStorageConfig::loadByName('node', 'field_document_attachments')) {
+    FieldStorageConfig::create([
+      'field_name' => 'field_document_attachments',
+      'entity_type' => 'node',
+      'type' => 'file',
+      'cardinality' => -1, // Multiple files
+      'settings' => [
+        'target_type' => 'file',
+        'uri_scheme' => 'public',
+      ],
+    ])->save();
+  }
+
+  // Create field instance for document attachments
+  if (!FieldConfig::loadByName('node', 'documento', 'field_document_attachments')) {
+    FieldConfig::create([
+      'field_name' => 'field_document_attachments',
+      'entity_type' => 'node',
+      'bundle' => 'documento',
+      'label' => 'Archivos Adjuntos',
+      'description' => 'Archivos adjuntos al documento',
+      'required' => FALSE,
+      'settings' => [
+        'file_directory' => 'documentos/adjuntos',
+        'file_extensions' => 'pdf doc docx xls xlsx ppt pptx txt rtf jpg png gif',
+        'max_filesize' => '10 MB',
+        'description_field' => TRUE,
+        'handler' => 'default:file',
+      ],
+    ])->save();
+  }
+
+  // Create field storage for supervisor access
+  if (!FieldStorageConfig::loadByName('node', 'field_supervisor_access')) {
+    FieldStorageConfig::create([
+      'field_name' => 'field_supervisor_access',
+      'entity_type' => 'node',
+      'type' => 'entity_reference',
+      'cardinality' => -1, // Multiple supervisors
+      'settings' => [
+        'target_type' => 'user',
+      ],
+    ])->save();
+  }
+
+  // Create field instance for supervisor access
+  if (!FieldConfig::loadByName('node', 'documento', 'field_supervisor_access')) {
+    FieldConfig::create([
+      'field_name' => 'field_supervisor_access',
+      'entity_type' => 'node',
+      'bundle' => 'documento',
+      'label' => 'Supervisores con Acceso',
+      'description' => 'Supervisores que pueden acceder a este documento',
+      'required' => FALSE,
+      'settings' => [
+        'handler' => 'default:user',
+        'handler_settings' => [
+          'filter' => [
+            'type' => 'role',
+            'role' => ['supervisor' => 'supervisor'],
+          ],
+        ],
+      ],
+    ])->save();
+  }
+
+  // Create field storage for operator access
+  if (!FieldStorageConfig::loadByName('node', 'field_operator_access')) {
+    FieldStorageConfig::create([
+      'field_name' => 'field_operator_access',
+      'entity_type' => 'node',
+      'type' => 'boolean',
+      'cardinality' => 1,
+    ])->save();
+  }
+
+  // Create field instance for operator access
+  if (!FieldConfig::loadByName('node', 'documento', 'field_operator_access')) {
+    FieldConfig::create([
+      'field_name' => 'field_operator_access',
+      'entity_type' => 'node',
+      'bundle' => 'documento',
+      'label' => 'Acceso para Operarios',
+      'description' => 'Si está habilitado, los operarios de los supervisores asignados también pueden acceder',
+      'required' => TRUE,
+      'default_value' => [['value' => 0]],
+    ])->save();
+  }
+
+  // Add created_by field to documento content type
+  if (!FieldConfig::loadByName('node', 'documento', 'field_created_by')) {
+    FieldConfig::create([
+      'field_name' => 'field_created_by',
+      'entity_type' => 'node',
+      'bundle' => 'documento',
+      'label' => 'Creado Por',
+      'description' => 'Usuario que creó este documento',
+      'required' => FALSE,
+      'settings' => [
+        'handler' => 'default:user',
+      ],
+    ])->save();
+  }
+
+  return 'Document content type and fields have been created.';
+}
+
+/**
+ * Create template content type and fields for dynamic forms.
+ */
+function mcp_support_update_8005() {
+  // Create template content type
+  $node_type = \Drupal\node\Entity\NodeType::create([
+    'type' => 'plantilla',
+    'name' => 'Plantilla de Registro',
+    'description' => 'Plantillas dinámicas para formularios de registro que pueden llenar los operarios',
+  ]);
+  $node_type->save();
+
+  // Create field storage for template description
+  if (!FieldStorageConfig::loadByName('node', 'field_template_description')) {
+    FieldStorageConfig::create([
+      'field_name' => 'field_template_description',
+      'entity_type' => 'node',
+      'type' => 'text_long',
+      'cardinality' => 1,
+    ])->save();
+  }
+
+  // Create field instance for template description
+  if (!FieldConfig::loadByName('node', 'plantilla', 'field_template_description')) {
+    FieldConfig::create([
+      'field_name' => 'field_template_description',
+      'entity_type' => 'node',
+      'bundle' => 'plantilla',
+      'label' => 'Descripción de la Plantilla',
+      'description' => 'Descripción de qué tipo de registro se realizará con esta plantilla',
+      'required' => FALSE,
+    ])->save();
+  }
+
+  // Create field storage for template fields (JSON structure)
+  if (!FieldStorageConfig::loadByName('node', 'field_template_fields')) {
+    FieldStorageConfig::create([
+      'field_name' => 'field_template_fields',
+      'entity_type' => 'node',
+      'type' => 'text_long',
+      'cardinality' => 1,
+    ])->save();
+  }
+
+  // Create field instance for template fields
+  if (!FieldConfig::loadByName('node', 'plantilla', 'field_template_fields')) {
+    FieldConfig::create([
+      'field_name' => 'field_template_fields',
+      'entity_type' => 'node',
+      'bundle' => 'plantilla',
+      'label' => 'Campos de la Plantilla',
+      'description' => 'Estructura JSON de los campos dinámicos de la plantilla',
+      'required' => TRUE,
+    ])->save();
+  }
+
+  // Create field storage for template attachments
+  if (!FieldStorageConfig::loadByName('node', 'field_template_attachments')) {
+    FieldStorageConfig::create([
+      'field_name' => 'field_template_attachments',
+      'entity_type' => 'node',
+      'type' => 'file',
+      'cardinality' => -1, // Multiple files
+      'settings' => [
+        'target_type' => 'file',
+        'uri_scheme' => 'public',
+      ],
+    ])->save();
+  }
+
+  // Create field instance for template attachments
+  if (!FieldConfig::loadByName('node', 'plantilla', 'field_template_attachments')) {
+    FieldConfig::create([
+      'field_name' => 'field_template_attachments',
+      'entity_type' => 'node',
+      'bundle' => 'plantilla',
+      'label' => 'Documentos de Referencia',
+      'description' => 'Documentos y archivos de referencia para esta plantilla',
+      'required' => FALSE,
+      'settings' => [
+        'file_directory' => 'plantillas/documentos',
+        'file_extensions' => 'pdf doc docx xls xlsx ppt pptx txt rtf jpg png gif',
+        'max_filesize' => '10 MB',
+        'description_field' => TRUE,
+        'handler' => 'default:file',
+      ],
+    ])->save();
+  }
+
+  // Add supervisor access field to template content type (reuse existing field storage)
+  if (!FieldConfig::loadByName('node', 'plantilla', 'field_supervisor_access')) {
+    FieldConfig::create([
+      'field_name' => 'field_supervisor_access',
+      'entity_type' => 'node',
+      'bundle' => 'plantilla',
+      'label' => 'Supervisores con Acceso',
+      'description' => 'Supervisores que pueden asignar esta plantilla',
+      'required' => FALSE,
+      'settings' => [
+        'handler' => 'default:user',
+        'handler_settings' => [
+          'filter' => [
+            'type' => 'role',
+            'role' => ['supervisor' => 'supervisor'],
+          ],
+        ],
+      ],
+    ])->save();
+  }
+
+  // Add operator access field to template content type (reuse existing field storage)
+  if (!FieldConfig::loadByName('node', 'plantilla', 'field_operator_access')) {
+    FieldConfig::create([
+      'field_name' => 'field_operator_access',
+      'entity_type' => 'node',
+      'bundle' => 'plantilla',
+      'label' => 'Acceso para Operarios',
+      'description' => 'Si está habilitado, los operarios pueden llenar esta plantilla directamente',
+      'required' => TRUE,
+      'default_value' => [['value' => 0]],
+    ])->save();
+  }
+
+  // Add created_by field to template content type (reuse existing field storage)
+  if (!FieldConfig::loadByName('node', 'plantilla', 'field_created_by')) {
+    FieldConfig::create([
+      'field_name' => 'field_created_by',
+      'entity_type' => 'node',
+      'bundle' => 'plantilla',
+      'label' => 'Creado Por',
+      'description' => 'Usuario que creó esta plantilla',
+      'required' => FALSE,
+      'settings' => [
+        'handler' => 'default:user',
+      ],
+    ])->save();
+  }
+
+  return 'Template content type and fields have been created.';
+}
+
+/**
+ * Create template response content type for storing filled forms.
+ */
+function mcp_support_update_8006() {
+  // Create template response content type
+  $node_type = \Drupal\node\Entity\NodeType::create([
+    'type' => 'respuesta_plantilla',
+    'name' => 'Respuesta de Plantilla',
+    'description' => 'Respuestas llenadas por los operarios basadas en las plantillas',
+  ]);
+  $node_type->save();
+
+  // Create field storage for template reference
+  if (!FieldStorageConfig::loadByName('node', 'field_template_reference')) {
+    FieldStorageConfig::create([
+      'field_name' => 'field_template_reference',
+      'entity_type' => 'node',
+      'type' => 'entity_reference',
+      'cardinality' => 1,
+      'settings' => [
+        'target_type' => 'node',
+      ],
+    ])->save();
+  }
+
+  // Create field instance for template reference
+  if (!FieldConfig::loadByName('node', 'respuesta_plantilla', 'field_template_reference')) {
+    FieldConfig::create([
+      'field_name' => 'field_template_reference',
+      'entity_type' => 'node',
+      'bundle' => 'respuesta_plantilla',
+      'label' => 'Plantilla de Origen',
+      'description' => 'La plantilla que se utilizó para esta respuesta',
+      'required' => TRUE,
+      'settings' => [
+        'handler' => 'default:node',
+        'handler_settings' => [
+          'target_bundles' => ['plantilla'],
+        ],
+      ],
+    ])->save();
+  }
+
+  // Create field storage for response data (JSON structure)
+  if (!FieldStorageConfig::loadByName('node', 'field_response_data')) {
+    FieldStorageConfig::create([
+      'field_name' => 'field_response_data',
+      'entity_type' => 'node',
+      'type' => 'text_long',
+      'cardinality' => 1,
+    ])->save();
+  }
+
+  // Create field instance for response data
+  if (!FieldConfig::loadByName('node', 'respuesta_plantilla', 'field_response_data')) {
+    FieldConfig::create([
+      'field_name' => 'field_response_data',
+      'entity_type' => 'node',
+      'bundle' => 'respuesta_plantilla',
+      'label' => 'Datos de Respuesta',
+      'description' => 'Datos JSON con las respuestas del formulario',
+      'required' => TRUE,
+    ])->save();
+  }
+
+  // Create field storage for response status
+  if (!FieldStorageConfig::loadByName('node', 'field_response_status')) {
+    FieldStorageConfig::create([
+      'field_name' => 'field_response_status',
+      'entity_type' => 'node',
+      'type' => 'list_string',
+      'cardinality' => 1,
+      'settings' => [
+        'allowed_values' => [
+          'draft' => 'Borrador',
+          'submitted' => 'Enviado',
+          'reviewed' => 'Revisado',
+          'approved' => 'Aprobado',
+          'rejected' => 'Rechazado',
+        ],
+      ],
+    ])->save();
+  }
+
+  // Create field instance for response status
+  if (!FieldConfig::loadByName('node', 'respuesta_plantilla', 'field_response_status')) {
+    FieldConfig::create([
+      'field_name' => 'field_response_status',
+      'entity_type' => 'node',
+      'bundle' => 'respuesta_plantilla',
+      'label' => 'Estado de la Respuesta',
+      'description' => 'Estado actual de la respuesta del formulario',
+      'required' => TRUE,
+      'default_value' => [['value' => 'draft']],
+    ])->save();
+  }
+
+  // Add created_by field to response content type (reuse existing field storage)
+  if (!FieldConfig::loadByName('node', 'respuesta_plantilla', 'field_created_by')) {
+    FieldConfig::create([
+      'field_name' => 'field_created_by',
+      'entity_type' => 'node',
+      'bundle' => 'respuesta_plantilla',
+      'label' => 'Creado Por',
+      'description' => 'Operario que llenó esta respuesta',
+      'required' => FALSE,
+      'settings' => [
+        'handler' => 'default:user',
+      ],
+    ])->save();
+  }
+
+  return 'Template response content type and fields have been created.';
+}

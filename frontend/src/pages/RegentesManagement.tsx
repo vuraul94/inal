@@ -1,12 +1,12 @@
 import { useState, useEffect } from 'react'
-import { 
-  Plus, 
-  Search, 
-  Filter, 
-  Edit, 
-  Trash2, 
-  Users, 
-  Mail, 
+import {
+  Plus,
+  Search,
+  Filter,
+  Edit,
+  Trash2,
+  Users,
+  Mail,
   Phone,
   MapPin,
   Calendar,
@@ -17,6 +17,8 @@ import {
 import { User } from '../types'
 import { usersApi, sedesApi } from '../services/api'
 import { useAuth } from '../contexts/AuthContext'
+import PasswordConfirmModal from '../components/PasswordConfirmModal'
+import EditUserModal from '../components/EditUserModal'
 
 
 export default function RegentesManagement() {
@@ -30,6 +32,10 @@ export default function RegentesManagement() {
   const [isLoading, setIsLoading] = useState(true)
   const [apiError, setApiError] = useState('')
   const [createLoading, setCreateLoading] = useState(false)
+  const [showDeleteModal, setShowDeleteModal] = useState(false)
+  const [userToDelete, setUserToDelete] = useState<User | null>(null)
+  const [showEditModal, setShowEditModal] = useState(false)
+  const [userToEdit, setUserToEdit] = useState<User | null>(null)
 
   const { logout } = useAuth()
 
@@ -105,13 +111,58 @@ export default function RegentesManagement() {
     )
   }
 
-  const handleDeleteRegente = (id: string) => {
-    if (confirm('¿Está seguro de que desea eliminar este regente?')) {
-      setRegentes(regentes.filter(r => r.id !== id))
+  const handleDeleteClick = (user: User) => {
+    setUserToDelete(user)
+    setShowDeleteModal(true)
+  }
+
+  const handleDeleteConfirm = async (password: string) => {
+    if (!userToDelete) return
+
+    try {
+      await usersApi.deleteUser(userToDelete.id, password)
+
+      // Remove user from local state (frontend delete)
+      setRegentes(regentes.filter(r => r.id !== userToDelete.id))
+      setAllUsers(allUsers.filter(u => u.id !== userToDelete.id))
+
+      setShowDeleteModal(false)
+      setUserToDelete(null)
+      setApiError('')
+    } catch (error: any) {
+      throw error // Let the modal handle the error display
     }
   }
 
-  const handleToggleStatus = (id: string) => {
+  const handleEditClick = (user: User) => {
+    setUserToEdit(user)
+    setShowEditModal(true)
+  }
+
+  const handleEditSave = async (userData: { name?: string; email?: string; assigned_sede?: string | null; isActive?: boolean }) => {
+    if (!userToEdit) return
+
+    try {
+      const response = await usersApi.updateUser(userToEdit.id, userData)
+
+      if (response.success) {
+        // Update user in local state
+        const updatedUser = response.user
+        setRegentes(regentes.map(r => r.id === userToEdit.id ? updatedUser : r))
+        setAllUsers(allUsers.map(u => u.id === userToEdit.id ? updatedUser : u))
+
+        setShowEditModal(false)
+        setUserToEdit(null)
+        setApiError('')
+      }
+    } catch (error: any) {
+      throw error // Let the modal handle the error display
+    }
+  }
+
+  const handleToggleStatus = async (id: string) => {
+    // This would require a separate API endpoint for toggle status
+    // For now, we'll keep the old functionality but could be enhanced
     setRegentes(regentes.map(r =>
       r.id === id
         ? { ...r, isActive: !r.isActive }
@@ -329,15 +380,17 @@ export default function RegentesManagement() {
                   
                   <td className="px-6 py-4 text-sm font-medium">
                     <div className="flex items-center space-x-2">
-                      <button 
-                        onClick={() => setEditingRegente(regente)}
+                      <button
+                        onClick={() => handleEditClick(regente)}
                         className="text-brand-green hover:text-brand-dark-green"
+                        title="Editar usuario"
                       >
                         <Edit size={16} />
                       </button>
-                      <button 
-                        onClick={() => handleDeleteRegente(regente.id)}
+                      <button
+                        onClick={() => handleDeleteClick(regente)}
                         className="text-red-600 hover:text-red-800"
+                        title="Eliminar usuario"
                       >
                         <Trash2 size={16} />
                       </button>
@@ -380,8 +433,8 @@ export default function RegentesManagement() {
 
       {/* Add Regente Modal */}
       {showAddModal && (
-        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
-          <div className="bg-white rounded-lg p-6 w-full max-w-md">
+        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-[9999] modal-overlay">
+          <div className="bg-white rounded-lg p-6 w-full max-w-md modal-content">
             <div className="flex items-center justify-between mb-4">
               <h3 className="text-lg font-semibold">Crear Nuevo Regente</h3>
               <button
@@ -495,6 +548,31 @@ export default function RegentesManagement() {
           </div>
         </div>
       )}
+
+      {/* Delete Confirmation Modal */}
+      <PasswordConfirmModal
+        isOpen={showDeleteModal}
+        onClose={() => {
+          setShowDeleteModal(false)
+          setUserToDelete(null)
+        }}
+        onConfirm={handleDeleteConfirm}
+        title="Eliminar Usuario"
+        message="Esta acción no se puede deshacer. El usuario será desactivado del sistema."
+        itemName={userToDelete?.name || ''}
+      />
+
+      {/* Edit User Modal */}
+      <EditUserModal
+        isOpen={showEditModal}
+        onClose={() => {
+          setShowEditModal(false)
+          setUserToEdit(null)
+        }}
+        onSave={handleEditSave}
+        user={userToEdit}
+        sedes={sedes}
+      />
 
     </div>
   )

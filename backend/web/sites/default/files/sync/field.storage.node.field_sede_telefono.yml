@@ -1,0 +1,23 @@
+uuid: 2449580e-2c9b-424f-b79f-51a296eb89b0
+langcode: en
+status: true
+dependencies:
+  module:
+    - node
+_core:
+  default_config_hash: k4PtIv9yW0ypvdrNTyLveRkcaCcQprDcIFgPdzUkwJY
+id: node.field_sede_telefono
+field_name: field_sede_telefono
+entity_type: node
+type: string
+settings:
+  max_length: 20
+  case_sensitive: false
+  is_ascii: false
+module: core
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

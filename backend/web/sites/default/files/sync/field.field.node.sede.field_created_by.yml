@@ -1,0 +1,21 @@
+uuid: ba247514-9f50-4c9e-9dfb-82c4fd31ee3e
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_created_by
+    - node.type.sede
+id: node.sede.field_created_by
+field_name: field_created_by
+entity_type: node
+bundle: sede
+label: 'Creado Por'
+description: 'Usuario que creó esta sede'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:user'
+  handler_settings: {  }
+field_type: entity_reference

@@ -1,0 +1,22 @@
+uuid: 37a3df44-43c7-4159-bb1d-508cc758a325
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_response_data
+    - node.type.respuesta_plantilla
+  module:
+    - text
+id: node.respuesta_plantilla.field_response_data
+field_name: field_response_data
+entity_type: node
+bundle: respuesta_plantilla
+label: 'Datos de Respuesta'
+description: 'Datos JSON con las respuestas del formulario'
+required: true
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  allowed_formats: {  }
+field_type: text_long

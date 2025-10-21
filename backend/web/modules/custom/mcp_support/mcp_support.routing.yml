@@ -105,3 +105,193 @@ mcp_support.api.users_by_id:
     parameters:
       id:
         type: string
+
+mcp_support.api.supervisors_get:
+  path: '/api/supervisors'
+  defaults:
+    _controller: '\Drupal\mcp_support\Controller\McpController::getSupervisors'
+  requirements:
+    _access: 'TRUE'
+  methods: [GET]
+
+mcp_support.api.supervisors_post:
+  path: '/api/supervisors'
+  defaults:
+    _controller: '\Drupal\mcp_support\Controller\McpController::createSupervisor'
+  requirements:
+    _access: 'TRUE'
+  methods: [POST]
+
+mcp_support.api.documents_get:
+  path: '/api/documents'
+  defaults:
+    _controller: '\Drupal\mcp_support\Controller\McpController::getDocuments'
+  requirements:
+    _access: 'TRUE'
+  methods: [GET]
+
+mcp_support.api.documents_post:
+  path: '/api/documents'
+  defaults:
+    _controller: '\Drupal\mcp_support\Controller\McpController::createDocument'
+  requirements:
+    _access: 'TRUE'
+  methods: [POST]
+
+mcp_support.api.documents_by_id:
+  path: '/api/documents/{id}'
+  defaults:
+    _controller: '\Drupal\mcp_support\Controller\McpController::documentById'
+  requirements:
+    _access: 'TRUE'
+  methods: [GET, PUT, DELETE]
+  options:
+    parameters:
+      id:
+        type: string
+
+mcp_support.api.templates_get:
+  path: '/api/templates'
+  defaults:
+    _controller: '\Drupal\mcp_support\Controller\McpController::getTemplates'
+  requirements:
+    _access: 'TRUE'
+  methods: [GET]
+
+mcp_support.api.templates_post:
+  path: '/api/templates'
+  defaults:
+    _controller: '\Drupal\mcp_support\Controller\McpController::createTemplate'
+  requirements:
+    _access: 'TRUE'
+  methods: [POST]
+
+mcp_support.api.templates_by_id:
+  path: '/api/templates/{id}'
+  defaults:
+    _controller: '\Drupal\mcp_support\Controller\McpController::templateById'
+  requirements:
+    _access: 'TRUE'
+  methods: [GET, PUT, DELETE]
+  options:
+    parameters:
+      id:
+        type: string
+
+mcp_support.api.upload_file:
+  path: '/api/upload/{entity_type}/{entity_id}'
+  defaults:
+    _controller: '\Drupal\mcp_support\Controller\McpController::uploadFile'
+  requirements:
+    _access: 'TRUE'
+  methods: [POST]
+  options:
+    parameters:
+      entity_type:
+        type: string
+      entity_id:
+        type: string
+
+mcp_support.api.delete_file:
+  path: '/api/files/{file_id}'
+  defaults:
+    _controller: '\Drupal\mcp_support\Controller\McpController::deleteFile'
+  requirements:
+    _access: 'TRUE'
+  methods: [DELETE]
+  options:
+    parameters:
+      file_id:
+        type: string
+
+mcp_support.api.template_responses_get:
+  path: '/api/template-responses'
+  defaults:
+    _controller: '\Drupal\mcp_support\Controller\McpController::getTemplateResponses'
+  requirements:
+    _access: 'TRUE'
+  methods: [GET]
+
+mcp_support.api.template_responses_post:
+  path: '/api/template-responses'
+  defaults:
+    _controller: '\Drupal\mcp_support\Controller\McpController::createTemplateResponse'
+  requirements:
+    _access: 'TRUE'
+  methods: [POST]
+
+mcp_support.api.template_responses_by_id:
+  path: '/api/template-responses/{response_id}'
+  defaults:
+    _controller: '\Drupal\mcp_support\Controller\McpController::handleTemplateResponseById'
+  requirements:
+    _access: 'TRUE'
+  methods: [GET, PUT, DELETE]
+  options:
+    parameters:
+      response_id:
+        type: string
+
+mcp_support.api.template_responses_review:
+  path: '/api/template-responses/{response_id}/review'
+  defaults:
+    _controller: '\Drupal\mcp_support\Controller\McpController::reviewTemplateResponse'
+  requirements:
+    _access: 'TRUE'
+  methods: [POST, PATCH]
+  options:
+    parameters:
+      response_id:
+        type: string
+
+mcp_support.api.operators_get:
+  path: '/api/operators'
+  defaults:
+    _controller: '\Drupal\mcp_support\Controller\McpController::getOperators'
+  requirements:
+    _access: 'TRUE'
+  methods: [GET]
+
+mcp_support.api.operators_post:
+  path: '/api/operators'
+  defaults:
+    _controller: '\Drupal\mcp_support\Controller\McpController::createOperator'
+  requirements:
+    _access: 'TRUE'
+  methods: [POST]
+
+mcp_support.api.operators_by_id:
+  path: '/api/operators/{id}'
+  defaults:
+    _controller: '\Drupal\mcp_support\Controller\McpController::updateOperator'
+  requirements:
+    _access: 'TRUE'
+  methods: [PUT]
+  options:
+    parameters:
+      id:
+        type: string
+
+mcp_support.api.operators_delete:
+  path: '/api/operators/{id}'
+  defaults:
+    _controller: '\Drupal\mcp_support\Controller\McpController::deleteOperator'
+  requirements:
+    _access: 'TRUE'
+  methods: [DELETE]
+  options:
+    parameters:
+      id:
+        type: string
+
+mcp_support.api.operators_toggle_status:
+  path: '/api/operators/{id}/toggle-status'
+  defaults:
+    _controller: '\Drupal\mcp_support\Controller\McpController::toggleOperatorStatus'
+  requirements:
+    _access: 'TRUE'
+  methods: [PATCH]
+  options:
+    parameters:
+      id:
+        type: string

@@ -1,0 +1,21 @@
+uuid: 71d07544-9b0a-4075-8351-c6683d6c3d77
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_created_by
+    - node.type.respuesta_plantilla
+id: node.respuesta_plantilla.field_created_by
+field_name: field_created_by
+entity_type: node
+bundle: respuesta_plantilla
+label: 'Creado Por'
+description: 'Operario que llenó esta respuesta'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:user'
+  handler_settings: {  }
+field_type: entity_reference

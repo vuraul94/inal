@@ -1,0 +1,25 @@
+uuid: e98474a8-1f43-4649-8783-5b90c0458237
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.user.field_assigned_sede
+    - node.type.sede
+  module:
+    - user
+id: user.user.field_assigned_sede
+field_name: field_assigned_sede
+entity_type: user
+bundle: user
+label: 'Sedes Asignadas'
+description: 'Sedes asignadas al usuario (regentes pueden tener múltiples sedes)'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:node'
+  handler_settings:
+    target_bundles:
+      - sede
+field_type: entity_reference

@@ -1,0 +1,11 @@
+uuid: ee531e3c-6185-490d-99fe-4ae4cb526297
+langcode: en
+status: true
+dependencies: {  }
+name: 'Plantilla de Registro'
+type: plantilla
+description: 'Plantillas dinámicas para formularios de registro que pueden llenar los operarios'
+help: null
+new_revision: true
+preview_mode: 1
+display_submitted: true

@@ -1,0 +1,13 @@
+uuid: 26a1efc5-be3a-412b-b562-f4630debaaa4
+langcode: en
+status: true
+dependencies: {  }
+_core:
+  default_config_hash: Ur1TSeqCWxrojwgw7667y9n0zFISWAEHedfAQkYVLzU
+name: Sede
+type: sede
+description: 'Representa una sede o ubicación de la empresa (planta, almacén, centro de distribución, etc.)'
+help: ''
+new_revision: true
+preview_mode: 1
+display_submitted: false

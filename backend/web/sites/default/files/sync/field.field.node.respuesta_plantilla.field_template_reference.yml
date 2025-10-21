@@ -1,0 +1,24 @@
+uuid: 2eab86d2-ac32-4c11-83af-7a3c1f492307
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_template_reference
+    - node.type.plantilla
+    - node.type.respuesta_plantilla
+id: node.respuesta_plantilla.field_template_reference
+field_name: field_template_reference
+entity_type: node
+bundle: respuesta_plantilla
+label: 'Plantilla de Origen'
+description: 'La plantilla que se utilizó para esta respuesta'
+required: true
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:node'
+  handler_settings:
+    target_bundles:
+      - plantilla
+field_type: entity_reference

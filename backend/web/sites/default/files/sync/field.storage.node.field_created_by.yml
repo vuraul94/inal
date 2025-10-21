@@ -1,0 +1,20 @@
+uuid: 8038daa4-df52-4c62-bcd7-52c0a2ddc687
+langcode: en
+status: true
+dependencies:
+  module:
+    - node
+    - user
+id: node.field_created_by
+field_name: field_created_by
+entity_type: node
+type: entity_reference
+settings:
+  target_type: user
+module: core
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

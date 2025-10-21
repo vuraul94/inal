@@ -1,0 +1,27 @@
+uuid: a4cdff84-6dcf-46cc-b360-f7a7f30b05e7
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_template_attachments
+    - node.type.plantilla
+  module:
+    - file
+id: node.plantilla.field_template_attachments
+field_name: field_template_attachments
+entity_type: node
+bundle: plantilla
+label: 'Documentos de Referencia'
+description: 'Documentos y archivos de referencia para esta plantilla'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:file'
+  handler_settings: {  }
+  file_directory: plantillas/documentos
+  file_extensions: 'pdf doc docx xls xlsx ppt pptx txt rtf jpg png gif'
+  max_filesize: '10 MB'
+  description_field: true
+field_type: file

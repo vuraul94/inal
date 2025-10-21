@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guía del Operario - Sistema de Innovación Alimentaria</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background: #f9fafb;
+        }
+
+        .cover {
+            text-align: center;
+            padding: 100px 20px;
+            background: linear-gradient(135deg, #7C3AED 0%, #A78BFA 100%);
+            color: white;
+            margin-bottom: 40px;
+            border-radius: 10px;
+        }
+
+        .cover h1 {
+            font-size: 3em;
+            margin-bottom: 20px;
+        }
+
+        .cover .role {
+            font-size: 1.4em;
+            background: rgba(255,255,255,0.2);
+            padding: 10px 30px;
+            border-radius: 25px;
+            display: inline-block;
+            margin-top: 20px;
+        }
+
+        h2 {
+            color: #7C3AED;
+            font-size: 2em;
+            margin-top: 40px;
+            margin-bottom: 20px;
+            border-bottom: 3px solid #7C3AED;
+            padding-bottom: 10px;
+        }
+
+        h3 {
+            color: #A78BFA;
+            font-size: 1.5em;
+            margin-top: 30px;
+            margin-bottom: 15px;
+        }
+
+        p {
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+
+        ul, ol {
+            margin-left: 30px;
+            margin-bottom: 20px;
+        }
+
+        li {
+            margin-bottom: 10px;
+        }
+
+        .screenshot {
+            width: 100%;
+            max-width: 100%;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            margin: 20px 0;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .feature-box {
+            background: #fff;
+            padding: 20px;
+            border-left: 4px solid #7C3AED;
+            margin: 20px 0;
+            border-radius: 4px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .info-box {
+            background: #EDE9FE;
+            padding: 20px;
+            border-left: 4px solid #A78BFA;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+
+        .success-box {
+            background: #D1FAE5;
+            padding: 20px;
+            border-left: 4px solid #10B981;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+
+        .warning-box {
+            background: #FEF3C7;
+            padding: 20px;
+            border-left: 4px solid #F59E0B;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+
+        .step-box {
+            background: #F3F4F6;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 8px;
+            border-left: 4px solid #7C3AED;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 0.9em;
+            margin: 5px;
+        }
+
+        .status-pending {
+            background: #FEF3C7;
+            color: #92400E;
+        }
+
+        .status-draft {
+            background: #E5E7EB;
+            color: #1F2937;
+        }
+
+        .status-sent {
+            background: #DBEAFE;
+            color: #1E40AF;
+        }
+
+        .status-approved {
+            background: #D1FAE5;
+            color: #065F46;
+        }
+    </style>
+</head>
+<body>
+    <div class="cover">
+        <h1>Guía del Usuario</h1>
+        <h2>Sistema de Innovación Alimentaria</h2>
+        <div class="role">ROL: OPERARIO</div>
+        <p style="margin-top: 30px; font-size: 1.1em;">Registro de Actividades y Formularios</p>
+        <p>Fecha: 05/10/2025</p>
+    </div>
+
+    <div class="section">
+        <h2>1. Introducción al Rol de Operario</h2>
+        <p>Como <strong>Operario</strong>, usted es responsable de completar los registros y formularios asignados por su supervisor.</p>
+
+        <div class="feature-box">
+            <h3>Responsabilidades Principales:</h3>
+            <ul>
+                <li><strong>Completar Registros:</strong> Llenar formularios de control de temperatura, limpieza, etc.</li>
+                <li><strong>Registro Preciso:</strong> Asegurar que todos los datos sean correctos y verificados</li>
+                <li><strong>Cumplimiento:</strong> Completar tareas asignadas dentro del tiempo establecido</li>
+                <li><strong>Consulta de Procedimientos:</strong> Revisar documentación antes de realizar tareas</li>
+            </ul>
+        </div>
+
+        <div class="info-box">
+            <strong>Importante:</strong> Los registros que complete son fundamentales para mantener los estándares de calidad y cumplir con las normativas de seguridad alimentaria.
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>2. Panel de Tareas (Dashboard)</h2>
+        <p>Al iniciar sesión, verá su dashboard con todas las tareas asignadas.</p>
+
+        <img src="./.playwright-mcp/operator_dashboard.png" alt="Dashboard del Operario" class="screenshot">
+
+        <h3>2.1 Resumen de Tareas</h3>
+        <p>En la parte superior del dashboard se muestran 4 contadores importantes:</p>
+
+        <div class="feature-box">
+            <h4>📋 Total Tareas</h4>
+            <p>Número total de tareas que tiene asignadas (pendientes, en borrador, enviadas)</p>
+        </div>
+
+        <div class="feature-box">
+            <h4>⏰ Pendientes</h4>
+            <p>Tareas que aún no ha iniciado. Estas requieren su atención.</p>
+        </div>
+
+        <div class="feature-box">
+            <h4>📝 Borradores</h4>
+            <p>Tareas que empezó pero guardó sin enviar. Puede continuar trabajando en ellas.</p>
+        </div>
+
+        <div class="feature-box">
+            <h4>✅ Enviados</h4>
+            <p>Tareas completadas y enviadas al supervisor para revisión.</p>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>3. Completar un Formulario</h2>
+        <p>Siga estos pasos para completar una tarea asignada:</p>
+
+        <h3>3.1 Paso 1: Seleccionar la Tarea</h3>
+        <div class="step-box">
+            <p><strong>En la sección "Registros Asignados":</strong></p>
+            <ol>
+                <li>Busque la tarea pendiente que desea completar</li>
+                <li>Revise el título y descripción</li>
+                <li>Haga clic en el botón verde <strong>"Iniciar"</strong></li>
+            </ol>
+        </div>
+
+        <h3>3.2 Paso 2: Completar el Formulario</h3>
+        <p>Se abrirá la página del formulario:</p>
+
+        <img src="./.playwright-mcp/operator_form_template.png" alt="Formulario de Registro" class="screenshot">
+
+        <div class="feature-box">
+            <h4>Tipos de Campos que Encontrará:</h4>
+            <ul>
+                <li><strong>📅 Fecha:</strong> Seleccione la fecha del registro</li>
+                <li><strong>⏰ Hora:</strong> Ingrese la hora exacta</li>
+                <li><strong>✏️ Texto:</strong> Escriba información como nombres de equipos, áreas, etc.</li>
+                <li><strong>🔢 Número:</strong> Ingrese valores numéricos (temperatura, concentración, etc.)</li>
+                <li><strong>☑️ Checkbox:</strong> Marque para confirmar (ej: "Verificado por Supervisor")</li>
+                <li><strong>📄 Área de Texto:</strong> Para observaciones detalladas</li>
+            </ul>
+        </div>
+
+        <div class="warning-box">
+            <h4>⚠️ Campos Obligatorios</h4>
+            <p>Los campos marcados con <strong>asterisco (*)</strong> son obligatorios. No podrá enviar el formulario sin completarlos.</p>
+        </div>
+
+        <h3>3.3 Paso 3: Guardar o Enviar</h3>
+        <p>Al finalizar, tiene dos opciones:</p>
+
+        <div class="feature-box">
+            <h4>💾 Guardar Borrador</h4>
+            <ul>
+                <li>Guarda su progreso sin enviar al supervisor</li>
+                <li>Útil si necesita pausar el trabajo</li>
+                <li>Puede continuar después desde "Borradores"</li>
+                <li>No cuenta como tarea completada</li>
+            </ul>
+        </div>
+
+        <div class="success-box">
+            <h4>📤 Enviar Formulario</h4>
+            <ul>
+                <li>Completa la tarea y la envía al supervisor</li>
+                <li>El supervisor la revisará y aprobará/rechazará</li>
+                <li>No podrá editar después de enviar</li>
+                <li>Recibirá una confirmación de envío</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>4. Confirmación de Envío</h2>
+        <p>Después de enviar el formulario, verá una confirmación:</p>
+
+        <img src="./.playwright-mcp/operator_form_submitted.png" alt="Confirmación de Envío" class="screenshot">
+
+        <div class="success-box">
+            <h4>✅ Formulario Enviado Correctamente</h4>
+            <p>El mensaje verde confirma que su registro fue enviado exitosamente. Observe cómo cambian los contadores:</p>
+            <ul>
+                <li><strong>Pendientes:</strong> Disminuye en 1</li>
+                <li><strong>Enviados:</strong> Aumenta en 1</li>
+                <li><strong>Estado de la Tarea:</strong> Cambia a "Enviado"</li>
+            </ul>
+        </div>
+
+        <div class="info-box">
+            <h4>¿Qué Pasa Después?</h4>
+            <ol>
+                <li>El registro pasa al supervisor para revisión</li>
+                <li>El supervisor lo aprobará o rechazará</li>
+                <li>Si lo aprueba, la tarea está completa</li>
+                <li>Si lo rechaza, deberá corregir y reenviar</li>
+            </ol>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>5. Estados de las Tareas</h2>
+        <p>Las tareas pueden tener diferentes estados visualizados con badges de color:</p>
+
+        <div class="feature-box">
+            <div><span class="status-badge status-pending">Pendiente</span></div>
+            <p>Tarea asignada que aún no ha iniciado. <strong>Acción:</strong> Hacer clic en "Iniciar"</p>
+        </div>
+
+        <div class="feature-box">
+            <div><span class="status-badge status-draft">Borrador</span></div>
+            <p>Tarea guardada sin enviar. <strong>Acción:</strong> Continuar editando y enviar</p>
+        </div>
+
+        <div class="feature-box">
+            <div><span class="status-badge status-sent">Enviado</span></div>
+            <p>Tarea enviada al supervisor, esperando revisión. <strong>Acción:</strong> Esperar aprobación</p>
+        </div>
+
+        <div class="feature-box">
+            <div><span class="status-badge status-approved">Revisado/Aprobado</span></div>
+            <p>Tarea aprobada por el supervisor. <strong>Acción:</strong> Ninguna, tarea completada</p>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>6. Ver Tareas Completadas</h2>
+        <p>Para ver el detalle de una tarea enviada o aprobada:</p>
+        <ol>
+            <li>En la lista de "Registros Asignados", busque la tarea</li>
+            <li>Haga clic en el botón <strong>"Ver"</strong></li>
+            <li>Se mostrará el formulario completo en modo lectura</li>
+            <li>Podrá ver todas las respuestas que ingresó</li>
+        </ol>
+    </div>
+
+    <div class="section">
+        <h2>7. Procedimientos Disponibles</h2>
+        <p>En la barra lateral derecha encontrará "Procedimientos Disponibles".</p>
+
+        <div class="feature-box">
+            <h3>📚 ¿Qué Son los Procedimientos?</h3>
+            <p>Documentos con instrucciones sobre cómo realizar correctamente las tareas:</p>
+            <ul>
+                <li>Manuales de procedimientos operativos</li>
+                <li>Guías de buenas prácticas</li>
+                <li>Protocolos de limpieza</li>
+                <li>Instrucciones de trabajo</li>
+                <li>Fichas técnicas</li>
+            </ul>
+        </div>
+
+        <div class="info-box">
+            <h4>💡 Recomendación</h4>
+            <p>Consulte siempre el procedimiento correspondiente antes de completar un formulario nuevo. Esto asegura que siga los pasos correctos.</p>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>8. Acciones Rápidas</h2>
+        <p>En la barra lateral tiene botones de acceso rápido:</p>
+
+        <div class="feature-box">
+            <h4>📄 Ver Documentos</h4>
+            <p>Acceso rápido a documentación importante</p>
+        </div>
+
+        <div class="warning-box">
+            <h4>📋 Mis Registros</h4>
+            <p><strong>Nota:</strong> Esta funcionalidad está actualmente en desarrollo. Permitirá ver el historial completo de todos sus registros.</p>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>9. Mejores Prácticas</h2>
+
+        <div class="feature-box">
+            <h3>✅ Antes de Completar un Formulario</h3>
+            <ul>
+                <li>Lea cuidadosamente el título y descripción de la tarea</li>
+                <li>Consulte el procedimiento correspondiente si existe</li>
+                <li>Tenga a mano los equipos de medición necesarios</li>
+                <li>Asegúrese de tener tiempo suficiente para completarlo</li>
+            </ul>
+        </div>
+
+        <div class="feature-box">
+            <h3>📝 Durante el Llenado</h3>
+            <ul>
+                <li>Ingrese datos precisos y verificados</li>
+                <li>No invente información - registre solo lo que observó</li>
+                <li>Complete todos los campos obligatorios</li>
+                <li>Use las observaciones para detalles importantes</li>
+                <li>Si tiene dudas, consulte con su supervisor</li>
+            </ul>
+        </div>
+
+        <div class="feature-box">
+            <h3>💾 Uso de Borradores</h3>
+            <ul>
+                <li>Guarde como borrador si necesita interrumpir el trabajo</li>
+                <li>Nombre descriptivo ayuda a identificar borradores</li>
+                <li>No acumule muchos borradores - complete y envíe</li>
+                <li>Revise borradores antiguos y complételos</li>
+            </ul>
+        </div>
+
+        <div class="success-box">
+            <h3>📤 Antes de Enviar</h3>
+            <ul>
+                <li>Revise todos los campos cuidadosamente</li>
+                <li>Verifique que los números sean correctos</li>
+                <li>Confirme que las fechas y horas sean exactas</li>
+                <li>Asegúrese de que las observaciones sean claras</li>
+                <li>Una vez enviado, no podrá modificar</li>
+            </ul>
+        </div>
+
+        <div class="feature-box">
+            <h3>⏰ Gestión del Tiempo</h3>
+            <ul>
+                <li>Revise sus tareas pendientes al inicio del turno</li>
+                <li>Complete registros inmediatamente después de realizar la actividad</li>
+                <li>No deje tareas para el final del día</li>
+                <li>Priorice tareas más urgentes primero</li>
+                <li>Mantenga un ritmo constante de completado</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>10. Consejos para Datos Precisos</h2>
+
+        <div class="feature-box">
+            <h3>🌡️ Temperaturas</h3>
+            <ul>
+                <li>Use termómetros calibrados</li>
+                <li>Espere a que la lectura se estabilice</li>
+                <li>Registre con un decimal (ej: 4.5°C)</li>
+                <li>Si está fuera de rango, notifique inmediatamente</li>
+            </ul>
+        </div>
+
+        <div class="feature-box">
+            <h3>🧪 Concentraciones</h3>
+            <ul>
+                <li>Verifique las unidades (ppm, %, etc.)</li>
+                <li>Use tiras reactivas según instrucciones</li>
+                <li>Compare con la escala de color correctamente</li>
+                <li>Registre el valor exacto que observó</li>
+            </ul>
+        </div>
+
+        <div class="feature-box">
+            <h3>⏰ Fechas y Horas</h3>
+            <ul>
+                <li>Use formato DD/MM/YYYY para fechas</li>
+                <li>Use formato 24 horas para tiempos</li>
+                <li>Registre la hora real de la actividad, no cuando llena el formulario</li>
+                <li>Sea consistente con la zona horaria</li>
+            </ul>
+        </div>
+
+        <div class="feature-box">
+            <h3>📝 Observaciones</h3>
+            <ul>
+                <li>Sea específico y claro</li>
+                <li>Incluya información relevante</li>
+                <li>Mencione anomalías o problemas</li>
+                <li>Use lenguaje profesional</li>
+                <li>Evite abreviaturas no estándares</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>11. Resolución de Problemas</h2>
+
+        <div class="warning-box">
+            <h4>❌ No Puedo Enviar el Formulario</h4>
+            <p><strong>Causa:</strong> Faltan campos obligatorios</p>
+            <p><strong>Solución:</strong></p>
+            <ul>
+                <li>Busque campos marcados con asterisco (*)</li>
+                <li>Complete todos los campos requeridos</li>
+                <li>Verifique que los números sean válidos</li>
+            </ul>
+        </div>
+
+        <div class="warning-box">
+            <h4>🔄 Mi Registro Fue Rechazado</h4>
+            <p><strong>Qué Hacer:</strong></p>
+            <ol>
+                <li>Revise los comentarios del supervisor</li>
+                <li>Identifique qué necesita corregirse</li>
+                <li>Vuelva a abrir el formulario</li>
+                <li>Corrija los errores señalados</li>
+                <li>Reenvíe para nueva revisión</li>
+            </ol>
+        </div>
+
+        <div class="info-box">
+            <h4>💾 Perdí un Borrador</h4>
+            <p><strong>Prevención:</strong></p>
+            <ul>
+                <li>Guarde borradores frecuentemente</li>
+                <li>El sistema guarda automáticamente cada cierto tiempo</li>
+                <li>Si cierra sin guardar, el progreso se pierde</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>12. Verificación de Datos</h2>
+        <p>✅ <strong>Toda la información mostrada proviene de la base de datos en tiempo real</strong></p>
+
+        <div class="info-box">
+            <h3>Datos Verificados:</h3>
+            <ul>
+                <li>Tareas asignadas: Plantillas específicas para su usuario</li>
+                <li>Contadores: Calculados desde sus registros reales</li>
+                <li>Estados: Actualizados inmediatamente al enviar</li>
+                <li>Procedimientos: Documentos cargados por administradores</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>13. Soporte</h2>
+        <div class="feature-box">
+            <p>Si necesita ayuda:</p>
+            <ul>
+                <li><strong>Primer contacto:</strong> Su supervisor directo</li>
+                <li><strong>Problemas técnicos:</strong> Departamento de IT</li>
+                <li><strong>Dudas de procedimiento:</strong> Regente de la sede</li>
+            </ul>
+        </div>
+    </div>
+
+    <footer style="margin-top: 60px; padding: 30px; text-align: center; background: white; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
+        <p><strong>Sistema de Innovación Alimentaria</strong></p>
+        <p>Guía del Operario - Versión 1.0</p>
+        <p>© 2025 - Todos los derechos reservados</p>
+        <p style="margin-top: 20px; font-size: 0.9em; color: #666;">
+            Generado con Claude Code
+        </p>
+    </footer>
+</body>
+</html>

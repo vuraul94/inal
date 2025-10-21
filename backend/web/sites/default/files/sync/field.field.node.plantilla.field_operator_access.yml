@@ -1,0 +1,23 @@
+uuid: c72f0e4a-0d4b-4795-a5f7-7cdbd61c4969
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_operator_access
+    - node.type.plantilla
+id: node.plantilla.field_operator_access
+field_name: field_operator_access
+entity_type: node
+bundle: plantilla
+label: 'Acceso para Operarios'
+description: 'Si está habilitado, los operarios pueden llenar esta plantilla directamente'
+required: true
+translatable: true
+default_value:
+  -
+    value: 0
+default_value_callback: ''
+settings:
+  on_label: 'On'
+  off_label: 'Off'
+field_type: boolean

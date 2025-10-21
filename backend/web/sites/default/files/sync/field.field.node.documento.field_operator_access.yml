@@ -1,0 +1,23 @@
+uuid: ebb9ee69-f654-4292-b2f6-f8a38dda2349
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_operator_access
+    - node.type.documento
+id: node.documento.field_operator_access
+field_name: field_operator_access
+entity_type: node
+bundle: documento
+label: 'Acceso para Operarios'
+description: 'Si está habilitado, los operarios de los supervisores asignados también pueden acceder'
+required: true
+translatable: true
+default_value:
+  -
+    value: 0
+default_value_callback: ''
+settings:
+  on_label: 'On'
+  off_label: 'Off'
+field_type: boolean

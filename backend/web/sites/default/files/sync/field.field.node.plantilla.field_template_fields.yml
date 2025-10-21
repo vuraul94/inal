@@ -1,0 +1,22 @@
+uuid: 11c2dbae-52f7-40b1-9d42-e891625bf649
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_template_fields
+    - node.type.plantilla
+  module:
+    - text
+id: node.plantilla.field_template_fields
+field_name: field_template_fields
+entity_type: node
+bundle: plantilla
+label: 'Campos de la Plantilla'
+description: 'Estructura JSON de los campos dinámicos de la plantilla'
+required: true
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  allowed_formats: {  }
+field_type: text_long

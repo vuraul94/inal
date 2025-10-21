@@ -1,0 +1,21 @@
+uuid: d377c05d-0fc3-43f4-9357-ab3e08699e96
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_sede_telefono
+    - node.type.sede
+_core:
+  default_config_hash: ircxHkrVzpxetM4WwjKSWTW0LoRaf-NqIUa2EhtTNsc
+id: node.sede.field_sede_telefono
+field_name: field_sede_telefono
+entity_type: node
+bundle: sede
+label: Teléfono
+description: 'Número de teléfono de la sede'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

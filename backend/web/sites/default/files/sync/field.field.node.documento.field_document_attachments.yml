@@ -1,0 +1,27 @@
+uuid: b3dc6b02-92d3-4ba1-ab7d-9f812e7a01b5
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_document_attachments
+    - node.type.documento
+  module:
+    - file
+id: node.documento.field_document_attachments
+field_name: field_document_attachments
+entity_type: node
+bundle: documento
+label: 'Archivos Adjuntos'
+description: 'Archivos adjuntos al documento'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:file'
+  handler_settings: {  }
+  file_directory: documentos/adjuntos
+  file_extensions: 'pdf doc docx xls xlsx ppt pptx txt rtf jpg png gif'
+  max_filesize: '10 MB'
+  description_field: true
+field_type: file

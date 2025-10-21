@@ -1,6 +1,6 @@
 import { ReactNode } from 'react'
 import { Link, useLocation } from 'react-router-dom'
-import { Home, User, LogOut } from 'lucide-react'
+import { Home, User, LogOut, FileText, Users, Shield, BarChart3 } from 'lucide-react'
 import { useAuth } from '../contexts/AuthContext'
 
 interface LayoutProps {
@@ -84,7 +84,57 @@ export default function Layout({ children }: LayoutProps) {
               </Link>
             </>
           )}
-          
+
+          {/* Regente navigation */}
+          {user?.role === 'regente' && (
+            <>
+              <Link
+                to="/documentos"
+                className={`flex items-center space-x-3 p-3 rounded-lg ${
+                  location.pathname === '/documentos'
+                    ? 'bg-brand-light-green text-brand-dark-green'
+                    : 'text-gray-600 hover:bg-gray-50'
+                }`}
+              >
+                <FileText size={20} />
+                <span>Documentos</span>
+              </Link>
+              <Link
+                to="/supervisores"
+                className={`flex items-center space-x-3 p-3 rounded-lg ${
+                  location.pathname === '/supervisores'
+                    ? 'bg-brand-light-green text-brand-dark-green'
+                    : 'text-gray-600 hover:bg-gray-50'
+                }`}
+              >
+                <Users size={20} />
+                <span>Supervisores</span>
+              </Link>
+              <Link
+                to="/plantillas"
+                className={`flex items-center space-x-3 p-3 rounded-lg ${
+                  location.pathname === '/plantillas'
+                    ? 'bg-brand-light-green text-brand-dark-green'
+                    : 'text-gray-600 hover:bg-gray-50'
+                }`}
+              >
+                <Shield size={20} />
+                <span>Plantillas</span>
+              </Link>
+              <Link
+                to="/analisis"
+                className={`flex items-center space-x-3 p-3 rounded-lg ${
+                  location.pathname === '/analisis'
+                    ? 'bg-brand-light-green text-brand-dark-green'
+                    : 'text-gray-600 hover:bg-gray-50'
+                }`}
+              >
+                <BarChart3 size={20} />
+                <span>Análisis de Datos</span>
+              </Link>
+            </>
+          )}
+
           <Link
             to="/profile"
             className={`flex items-center space-x-3 p-3 rounded-lg ${
@@ -99,7 +149,7 @@ export default function Layout({ children }: LayoutProps) {
         </nav>
 
         {/* Logout button */}
-        <div className="absolute bottom-4 left-4 right-4">
+        <div className="">
           <button
             onClick={logout}
             className="flex items-center space-x-3 p-3 w-full rounded-lg text-gray-600 hover:bg-gray-50"

@@ -1,0 +1,22 @@
+uuid: 69afe68e-17fa-484e-8ced-f80753696409
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_template_description
+    - node.type.plantilla
+  module:
+    - text
+id: node.plantilla.field_template_description
+field_name: field_template_description
+entity_type: node
+bundle: plantilla
+label: 'Descripción de la Plantilla'
+description: 'Descripción de qué tipo de registro se realizará con esta plantilla'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  allowed_formats: {  }
+field_type: text_long

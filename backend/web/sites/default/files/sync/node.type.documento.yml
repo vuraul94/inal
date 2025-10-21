@@ -1,0 +1,11 @@
+uuid: cbb152fd-274c-402a-bd6a-bd3c328ef27b
+langcode: en
+status: true
+dependencies: {  }
+name: Documento
+type: documento
+description: 'Documentos con contenido WYSIWYG y archivos adjuntos'
+help: null
+new_revision: true
+preview_mode: 1
+display_submitted: true

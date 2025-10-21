@@ -1,0 +1,37 @@
+uuid: f099b46c-5354-45ab-bcbf-3638846ea36d
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.node.documento.field_created_by
+    - field.field.node.documento.field_document_attachments
+    - field.field.node.documento.field_document_body
+    - field.field.node.documento.field_operator_access
+    - field.field.node.documento.field_supervisor_access
+    - node.type.documento
+  module:
+    - file
+    - user
+id: node.documento.default
+targetEntityType: node
+bundle: documento
+mode: default
+content:
+  field_document_attachments:
+    type: file_default
+    label: above
+    settings:
+      use_description_as_link_text: true
+    third_party_settings: {  }
+    weight: 1
+    region: content
+  links:
+    settings: {  }
+    third_party_settings: {  }
+    weight: 0
+    region: content
+hidden:
+  field_created_by: true
+  field_document_body: true
+  field_operator_access: true
+  field_supervisor_access: true

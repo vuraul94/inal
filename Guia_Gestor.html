@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guía del Gestor - Sistema de Innovación Alimentaria</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background: #f9fafb;
+        }
+
+        .cover {
+            text-align: center;
+            padding: 100px 20px;
+            background: linear-gradient(135deg, #2D5016 0%, #4A7C2A 100%);
+            color: white;
+            margin-bottom: 40px;
+            border-radius: 10px;
+        }
+
+        .cover h1 {
+            font-size: 3em;
+            margin-bottom: 20px;
+        }
+
+        .cover h2 {
+            font-size: 1.8em;
+            margin-bottom: 30px;
+            font-weight: 300;
+        }
+
+        .cover .role {
+            font-size: 1.4em;
+            background: rgba(255,255,255,0.2);
+            padding: 10px 30px;
+            border-radius: 25px;
+            display: inline-block;
+            margin-top: 20px;
+        }
+
+        h2 {
+            color: #2D5016;
+            font-size: 2em;
+            margin-top: 40px;
+            margin-bottom: 20px;
+            border-bottom: 3px solid #2D5016;
+            padding-bottom: 10px;
+        }
+
+        h3 {
+            color: #4A7C2A;
+            font-size: 1.5em;
+            margin-top: 30px;
+            margin-bottom: 15px;
+        }
+
+        p {
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+
+        ul {
+            margin-left: 30px;
+            margin-bottom: 20px;
+        }
+
+        li {
+            margin-bottom: 10px;
+        }
+
+        .screenshot {
+            width: 100%;
+            max-width: 100%;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            margin: 20px 0;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .feature-box {
+            background: #fff;
+            padding: 20px;
+            border-left: 4px solid #2D5016;
+            margin: 20px 0;
+            border-radius: 4px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .warning-box {
+            background: #FEF3C7;
+            padding: 20px;
+            border-left: 4px solid #F59E0B;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+
+        .info-box {
+            background: #DBEAFE;
+            padding: 20px;
+            border-left: 4px solid #3B82F6;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+
+        .metric-card {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            margin: 10px 0;
+        }
+
+        @media print {
+            body {
+                max-width: 100%;
+            }
+            .cover {
+                page-break-after: always;
+            }
+            h2 {
+                page-break-after: avoid;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="cover">
+        <h1>Guía del Usuario</h1>
+        <h2>Sistema de Innovación Alimentaria</h2>
+        <div class="role">ROL: GESTOR</div>
+        <p style="margin-top: 30px; font-size: 1.1em;">Administración Global del Sistema</p>
+        <p>Fecha: 05/10/2025</p>
+    </div>
+
+    <div class="section">
+        <h2>1. Introducción al Rol de Gestor</h2>
+        <p>Como <strong>Gestor</strong>, usted tiene el nivel más alto de acceso al sistema. Su rol es fundamental para:</p>
+
+        <div class="feature-box">
+            <h3>Responsabilidades Principales:</h3>
+            <ul>
+                <li><strong>Gestión de Sedes:</strong> Crear, editar y supervisar todas las sedes de la organización</li>
+                <li><strong>Administración de Regentes:</strong> Asignar y gestionar ingenieros de alimentos para cada sede</li>
+                <li><strong>Supervisión Global:</strong> Monitorear el cumplimiento y desempeño de toda la organización</li>
+                <li><strong>Reportes Estratégicos:</strong> Generar reportes consolidados para toma de decisiones</li>
+            </ul>
+        </div>
+
+        <div class="info-box">
+            <strong>Nota:</strong> El gestor tiene visibilidad completa de todas las sedes, usuarios y operaciones del sistema.
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>2. Panel de Control Global</h2>
+        <p>Al iniciar sesión, accede al Dashboard Global que presenta una vista general de toda la organización.</p>
+
+        <img src="./.playwright-mcp/gestor_dashboard.png" alt="Dashboard del Gestor" class="screenshot">
+
+        <h3>2.1 Métricas Principales</h3>
+        <p>El dashboard muestra indicadores clave en tiempo real:</p>
+
+        <div class="metric-card">
+            <h4>📊 Total Sedes</h4>
+            <p>Número total de sedes registradas en el sistema (plantas, almacenes, centros de distribución)</p>
+        </div>
+
+        <div class="metric-card">
+            <h4>👥 Total Usuarios</h4>
+            <p>Cantidad de usuarios activos en todas las sedes (regentes, supervisores, operarios)</p>
+        </div>
+
+        <div class="metric-card">
+            <h4>✅ Regentes Activos</h4>
+            <p>Número de ingenieros de alimentos actualmente activos en el sistema</p>
+        </div>
+
+        <div class="metric-card">
+            <h4>📈 Cumplimiento Global</h4>
+            <p>Porcentaje de cumplimiento promedio de todas las sedes (meta: >90%)</p>
+        </div>
+
+        <h3>2.2 Sedes y Cumplimiento</h3>
+        <p>Visualización de todas las sedes con sus métricas individuales:</p>
+        <ul>
+            <li>Nombre y código de la sede</li>
+            <li>Número de regentes, supervisores y operarios asignados</li>
+            <li>Dirección de la sede</li>
+            <li>Total de usuarios en la sede</li>
+            <li>Porcentaje de cumplimiento (con código de colores)</li>
+        </ul>
+
+        <div class="warning-box">
+            <strong>Alertas de Cumplimiento:</strong>
+            <ul>
+                <li>🟢 Verde (>90%): Cumplimiento excelente</li>
+                <li>🟡 Amarillo (80-90%): Requiere atención</li>
+                <li>🔴 Rojo (<80%): Acción urgente requerida</li>
+            </ul>
+        </div>
+
+        <h3>2.3 Alertas Recientes</h3>
+        <p>El sistema muestra automáticamente:</p>
+        <ul>
+            <li>⚠️ Temperaturas fuera de rango</li>
+            <li>⏰ Registros pendientes de limpieza</li>
+            <li>📋 Vencimientos de certificaciones</li>
+            <li>🔔 Otras alertas críticas</li>
+        </ul>
+
+        <h3>2.4 Actividad Hoy</h3>
+        <p>Resumen de la actividad del día actual:</p>
+        <ul>
+            <li><strong>Registros Completados:</strong> Tareas finalizadas hoy</li>
+            <li><strong>Pendientes:</strong> Tareas aún por completar</li>
+            <li><strong>Reportes:</strong> Reportes generados en el día</li>
+        </ul>
+    </div>
+
+    <div class="section">
+        <h2>3. Gestión de Regentes</h2>
+        <p>Administre los ingenieros de alimentos responsables de cada sede.</p>
+
+        <img src="./.playwright-mcp/gestor_regentes_management.png" alt="Gestión de Regentes" class="screenshot">
+
+        <h3>3.1 Funcionalidades Disponibles</h3>
+
+        <div class="feature-box">
+            <h4>➕ Crear Nuevo Regente</h4>
+            <p>Haga clic en "Nuevo Regente" para:</p>
+            <ul>
+                <li>Registrar un nuevo ingeniero de alimentos</li>
+                <li>Asignar nombre de usuario y contraseña</li>
+                <li>Vincular a una sede específica</li>
+                <li>Configurar permisos y accesos</li>
+            </ul>
+        </div>
+
+        <div class="feature-box">
+            <h4>🔍 Buscar y Filtrar</h4>
+            <ul>
+                <li><strong>Búsqueda:</strong> Por nombre o email del regente</li>
+                <li><strong>Filtro por Sede:</strong> Ver regentes de una sede específica</li>
+                <li><strong>Estado:</strong> Activos o inactivos</li>
+            </ul>
+        </div>
+
+        <div class="feature-box">
+            <h4>📊 Información Mostrada</h4>
+            <p>Para cada regente se visualiza:</p>
+            <ul>
+                <li>Nombre y apellido</li>
+                <li>Email de contacto</li>
+                <li>Sede asignada (con código)</li>
+                <li>Fecha de creación en el sistema</li>
+                <li>Estado actual (Activo/Inactivo)</li>
+            </ul>
+        </div>
+
+        <h3>3.2 Acciones Disponibles</h3>
+        <ul>
+            <li>✏️ <strong>Editar:</strong> Modificar información del regente</li>
+            <li>🗑️ <strong>Eliminar:</strong> Desactivar cuenta del regente</li>
+            <li>🔄 <strong>Cambiar Estado:</strong> Activar/desactivar acceso</li>
+            <li>👁️ <strong>Ver Detalles:</strong> Información completa del perfil</li>
+        </ul>
+
+        <h3>3.3 Estadísticas</h3>
+        <p>El panel muestra contadores en tiempo real:</p>
+        <ul>
+            <li><strong>Total Regentes:</strong> 4</li>
+            <li><strong>Activos:</strong> 3</li>
+            <li><strong>Inactivos:</strong> 1</li>
+            <li><strong>Sedes Cubiertas:</strong> 2 de 2</li>
+        </ul>
+    </div>
+
+    <div class="section">
+        <h2>4. Administración de Sedes</h2>
+        <p>Gestione todas las ubicaciones físicas de la organización.</p>
+
+        <img src="./.playwright-mcp/gestor_sedes_management.png" alt="Gestión de Sedes" class="screenshot">
+
+        <h3>4.1 Crear Nueva Sede</h3>
+        <div class="feature-box">
+            <p>Al hacer clic en "Nueva Sede", complete la información:</p>
+            <ul>
+                <li><strong>Nombre:</strong> Nombre identificativo de la sede</li>
+                <li><strong>Código:</strong> Código único (ej: TSN001)</li>
+                <li><strong>Tipo:</strong> Planta, Almacén, Centro de Distribución</li>
+                <li><strong>Dirección:</strong> Ubicación física completa</li>
+                <li><strong>Teléfono:</strong> Contacto principal</li>
+            </ul>
+        </div>
+
+        <h3>4.2 Información de Sedes</h3>
+        <p>La tabla muestra para cada sede:</p>
+        <ul>
+            <li>📍 Nombre y código único</li>
+            <li>🏢 Tipo de sede (Operativa, Administrativa)</li>
+            <li>📧 Dirección física</li>
+            <li>📞 Teléfono de contacto</li>
+            <li>📅 Fecha de creación en el sistema</li>
+        </ul>
+
+        <h3>4.3 Acciones por Sede</h3>
+        <ul>
+            <li>✏️ <strong>Editar Sede:</strong> Actualizar información (dirección, teléfono, etc.)</li>
+            <li>🗑️ <strong>Eliminar Sede:</strong> Desactivar sede (requiere confirmación)</li>
+            <li>👥 <strong>Ver Usuarios:</strong> Lista de usuarios asignados a la sede</li>
+        </ul>
+
+        <h3>4.4 Estadísticas de Sedes</h3>
+        <div class="metric-card">
+            <ul>
+                <li><strong>Total Sedes:</strong> 2</li>
+                <li><strong>Plantas:</strong> 0</li>
+                <li><strong>Centros:</strong> 0</li>
+            </ul>
+        </div>
+
+        <div class="info-box">
+            <strong>Importante:</strong> Antes de eliminar una sede, asegúrese de reasignar todos los usuarios a otras sedes.
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>5. Reportes Globales</h2>
+
+        <div class="warning-box">
+            <strong>⚠️ FUNCIONALIDAD EN DESARROLLO</strong>
+            <p>La página de "Reportes Globales" está actualmente en desarrollo. Esta funcionalidad estará disponible en una próxima actualización del sistema.</p>
+            <p><strong>Funcionalidades Planeadas:</strong></p>
+            <ul>
+                <li>Reportes consolidados de todas las sedes</li>
+                <li>Gráficos de tendencias de cumplimiento</li>
+                <li>Exportación a Excel/PDF</li>
+                <li>Análisis comparativo entre sedes</li>
+                <li>Reportes personalizados por período</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>6. Acciones Rápidas</h2>
+        <p>Accesos directos a las funciones más utilizadas:</p>
+
+        <div class="feature-box">
+            <h3>👥 Gestionar Regentes</h3>
+            <p>Acceso directo a la página de gestión de regentes</p>
+        </div>
+
+        <div class="feature-box">
+            <h3>🏢 Administrar Sedes</h3>
+            <p>Ir directamente a la gestión de sedes</p>
+        </div>
+
+        <div class="feature-box">
+            <h3>📊 Reportes Globales</h3>
+            <p>Acceder al módulo de reportes (en desarrollo)</p>
+        </div>
+
+        <div class="feature-box">
+            <h3>🔍 Auditoría Sistema</h3>
+            <p>Ver logs y registros de actividad del sistema</p>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>7. Mejores Prácticas para Gestores</h2>
+
+        <div class="feature-box">
+            <h3>📋 Gestión Diaria</h3>
+            <ul>
+                <li>Revisar el dashboard al iniciar el día</li>
+                <li>Verificar alertas críticas y actuar según prioridad</li>
+                <li>Monitorear el cumplimiento de sedes con bajo rendimiento</li>
+                <li>Revisar actividad reciente de usuarios</li>
+            </ul>
+        </div>
+
+        <div class="feature-box">
+            <h3>👥 Gestión de Usuarios</h3>
+            <ul>
+                <li>Asignar regentes calificados a cada sede</li>
+                <li>Revisar periódicamente el estado de usuarios activos</li>
+                <li>Desactivar cuentas de usuarios que ya no laboran</li>
+                <li>Asegurar que cada sede tenga al menos un regente activo</li>
+            </ul>
+        </div>
+
+        <div class="feature-box">
+            <h3>🏢 Gestión de Sedes</h3>
+            <ul>
+                <li>Mantener información actualizada de sedes</li>
+                <li>Asegurar que todas las sedes tengan personal asignado</li>
+                <li>Monitorear cumplimiento y tomar acciones correctivas</li>
+                <li>Documentar cambios importantes en las sedes</li>
+            </ul>
+        </div>
+
+        <div class="feature-box">
+            <h3>📊 Análisis y Mejora Continua</h3>
+            <ul>
+                <li>Exportar reportes periódicamente para análisis</li>
+                <li>Identificar tendencias y patrones en el cumplimiento</li>
+                <li>Compartir mejores prácticas entre sedes</li>
+                <li>Establecer metas de mejora para sedes con bajo rendimiento</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>8. Verificación de Datos</h2>
+        <p>✅ <strong>Todos los datos mostrados en el sistema provienen directamente de la base de datos</strong></p>
+
+        <div class="info-box">
+            <h3>Fuentes de Información Verificadas:</h3>
+            <ul>
+                <li>Dashboard: Métricas en tiempo real desde Drupal</li>
+                <li>Gestión de Regentes: Lista completa de usuarios con rol 'regente'</li>
+                <li>Gestión de Sedes: Todas las sedes registradas en el sistema</li>
+                <li>Alertas: Generadas automáticamente según reglas de negocio</li>
+                <li>Actividad: Registros reales de operaciones del día</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>9. Soporte Técnico</h2>
+        <div class="feature-box">
+            <p>Para soporte o consultas sobre el sistema:</p>
+            <ul>
+                <li>📧 Email: soporte@innovacion-alimentaria.com</li>
+                <li>📞 Teléfono: +506 2222-2222</li>
+                <li>💬 Chat en línea: Disponible en horario laboral</li>
+            </ul>
+        </div>
+    </div>
+
+    <footer style="margin-top: 60px; padding: 30px; text-align: center; background: white; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
+        <p><strong>Sistema de Innovación Alimentaria</strong></p>
+        <p>Guía del Gestor - Versión 1.0</p>
+        <p>© 2025 - Todos los derechos reservados</p>
+        <p style="margin-top: 20px; font-size: 0.9em; color: #666;">
+            Generado con Claude Code
+        </p>
+    </footer>
+</body>
+</html>

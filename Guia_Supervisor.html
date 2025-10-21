@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guía del Supervisor - Sistema de Innovación Alimentaria</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background: #f9fafb;
+        }
+
+        .cover {
+            text-align: center;
+            padding: 100px 20px;
+            background: linear-gradient(135deg, #1E40AF 0%, #3B82F6 100%);
+            color: white;
+            margin-bottom: 40px;
+            border-radius: 10px;
+        }
+
+        .cover h1 {
+            font-size: 3em;
+            margin-bottom: 20px;
+        }
+
+        .cover .role {
+            font-size: 1.4em;
+            background: rgba(255,255,255,0.2);
+            padding: 10px 30px;
+            border-radius: 25px;
+            display: inline-block;
+            margin-top: 20px;
+        }
+
+        h2 {
+            color: #1E40AF;
+            font-size: 2em;
+            margin-top: 40px;
+            margin-bottom: 20px;
+            border-bottom: 3px solid #1E40AF;
+            padding-bottom: 10px;
+        }
+
+        h3 {
+            color: #3B82F6;
+            font-size: 1.5em;
+            margin-top: 30px;
+            margin-bottom: 15px;
+        }
+
+        p {
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+
+        ul {
+            margin-left: 30px;
+            margin-bottom: 20px;
+        }
+
+        li {
+            margin-bottom: 10px;
+        }
+
+        .screenshot {
+            width: 100%;
+            max-width: 100%;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            margin: 20px 0;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .feature-box {
+            background: #fff;
+            padding: 20px;
+            border-left: 4px solid #1E40AF;
+            margin: 20px 0;
+            border-radius: 4px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .info-box {
+            background: #DBEAFE;
+            padding: 20px;
+            border-left: 4px solid #3B82F6;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+
+        .success-box {
+            background: #D1FAE5;
+            padding: 20px;
+            border-left: 4px solid #10B981;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 0.9em;
+            margin: 5px;
+        }
+
+        .status-pending {
+            background: #FEF3C7;
+            color: #92400E;
+        }
+
+        .status-submitted {
+            background: #DBEAFE;
+            color: #1E40AF;
+        }
+
+        .status-reviewed {
+            background: #FEF3C7;
+            color: #92400E;
+        }
+
+        .status-approved {
+            background: #D1FAE5;
+            color: #065F46;
+        }
+
+        .status-rejected {
+            background: #FEE2E2;
+            color: #991B1B;
+        }
+    </style>
+</head>
+<body>
+    <div class="cover">
+        <h1>Guía del Usuario</h1>
+        <h2>Sistema de Innovación Alimentaria</h2>
+        <div class="role">ROL: SUPERVISOR</div>
+        <p style="margin-top: 30px; font-size: 1.1em;">Gestión y Supervisión de Equipos Operativos</p>
+        <p>Fecha: 05/10/2025</p>
+    </div>
+
+    <div class="section">
+        <h2>1. Introducción al Rol de Supervisor</h2>
+        <p>Como <strong>Supervisor</strong>, usted es responsable de coordinar y supervisar el trabajo del equipo de operarios asignado a su área o turno.</p>
+
+        <div class="feature-box">
+            <h3>Responsabilidades Principales:</h3>
+            <ul>
+                <li><strong>Revisión de Registros:</strong> Aprobar o rechazar los formularios completados por operarios</li>
+                <li><strong>Gestión del Equipo:</strong> Supervisar el desempeño de operarios asignados</li>
+                <li><strong>Control de Calidad:</strong> Verificar que los registros cumplan con estándares</li>
+                <li><strong>Reportes:</strong> Generar reportes de actividad del equipo</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>2. Panel de Control del Supervisor</h2>
+        <p>Su dashboard muestra información clave sobre su equipo y registros pendientes.</p>
+
+        <h3>2.1 Métricas de Rendimiento</h3>
+        <div class="feature-box">
+            <h4>📊 Registros Revisados</h4>
+            <p>Cantidad de registros que ha revisado vs. meta establecida</p>
+            <ul>
+                <li>🟢 Excelente: 95% o más de la meta</li>
+                <li>🟡 Atención: 80-94% de la meta</li>
+                <li>🔴 Urgente: Menos del 80% de la meta</li>
+            </ul>
+        </div>
+
+        <div class="feature-box">
+            <h4>⏱️ Pendientes de Revisión</h4>
+            <p>Registros enviados por operarios que esperan su aprobación</p>
+            <ul>
+                <li>Muestra el número actual de registros pendientes</li>
+                <li>Se actualiza en tiempo real</li>
+                <li>Priorizar según fecha de envío</li>
+            </ul>
+        </div>
+
+        <div class="feature-box">
+            <h4>📈 Total Registros</h4>
+            <p>Todos los registros del equipo (aprobados, rechazados, pendientes)</p>
+        </div>
+
+        <div class="feature-box">
+            <h4>⚡ Productividad</h4>
+            <p>Registros revisados hoy vs. meta diaria</p>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>3. Revisión de Registros</h2>
+        <p>Una de sus tareas más importantes es revisar y aprobar los registros enviados por los operarios.</p>
+
+        <h3>3.1 Ver Registros Pendientes</h3>
+        <p>Haga clic en "Ver todos" en la sección "Registros Pendientes de Revisión" para ver la lista completa.</p>
+
+        <div class="info-box">
+            <strong>Información Mostrada:</strong>
+            <ul>
+                <li>Título de la plantilla/formulario</li>
+                <li>Nombre del operario que completó el registro</li>
+                <li>Fecha y hora de envío</li>
+                <li>Estado actual del registro</li>
+            </ul>
+        </div>
+
+        <h3>3.2 Ver Detalle de un Registro</h3>
+        <p>Haga clic en "Ver detalle" para abrir el modal con toda la información:</p>
+
+        <img src="./.playwright-mcp/supervisor_response_detail_modal.png" alt="Detalle de Registro" class="screenshot">
+
+        <div class="feature-box">
+            <h3>El modal muestra:</h3>
+            <ul>
+                <li><strong>Título del Formulario:</strong> Nombre de la plantilla</li>
+                <li><strong>Operario:</strong> Quién completó el registro</li>
+                <li><strong>Estado:</strong> Badge de color según el estado</li>
+                <li><strong>Fecha de Envío:</strong> Cuándo fue enviado</li>
+                <li><strong>Respuestas del Formulario:</strong> Todos los campos completados</li>
+            </ul>
+        </div>
+
+        <h3>3.3 Aprobar un Registro</h3>
+        <div class="success-box">
+            <p><strong>Pasos para Aprobar:</strong></p>
+            <ol>
+                <li>Revisar cuidadosamente todos los campos del formulario</li>
+                <li>Verificar que los datos sean correctos y completos</li>
+                <li>Confirmar que cumple con los procedimientos establecidos</li>
+                <li>Hacer clic en el botón "Aprobar" (verde con ícono ✓)</li>
+                <li>El registro cambiará a estado "Aprobado"</li>
+            </ol>
+        </div>
+
+        <h3>3.4 Rechazar un Registro</h3>
+        <div class="info-box">
+            <p><strong>Pasos para Rechazar:</strong></p>
+            <ol>
+                <li>Identificar errores o información faltante</li>
+                <li>Hacer clic en el botón "Rechazar" (rojo con ícono ✗)</li>
+                <li>El registro cambiará a estado "Rechazado"</li>
+                <li>El operario deberá corregir y reenviar</li>
+            </ol>
+        </div>
+
+        <h3>3.5 Estados de Registro</h3>
+        <p>Los registros pueden tener los siguientes estados:</p>
+
+        <div><span class="status-badge status-submitted">Enviado</span> - Esperando revisión del supervisor</div>
+        <div><span class="status-badge status-reviewed">Revisado</span> - En proceso de revisión</div>
+        <div><span class="status-badge status-approved">Aprobado</span> - Validado por el supervisor</div>
+        <div><span class="status-badge status-rejected">Rechazado</span> - Requiere correcciones</div>
+    </div>
+
+    <div class="section">
+        <h2>4. Gestión del Equipo</h2>
+        <p>Supervise y administre los operarios asignados a su cargo.</p>
+
+        <h3>4.1 Ver Mi Equipo</h3>
+        <p>La sección "Mi Equipo" muestra:</p>
+        <ul>
+            <li><strong>Total Operarios:</strong> Cantidad de operarios asignados</li>
+            <li><strong>Activos Hoy:</strong> Operarios que han trabajado hoy</li>
+            <li><strong>Plantillas Activas:</strong> Formularios disponibles para completar</li>
+        </ul>
+
+        <h3>4.2 Gestionar Operarios</h3>
+        <p>Haga clic en "Gestionar Operarios" para acceder a la página de gestión:</p>
+
+        <img src="./.playwright-mcp/supervisor_operarios_management.png" alt="Gestión de Operarios" class="screenshot">
+
+        <div class="feature-box">
+            <h3>Funcionalidades Disponibles:</h3>
+            <ul>
+                <li><strong>Ver Lista:</strong> Todos los operarios del equipo</li>
+                <li><strong>Buscar:</strong> Filtrar por nombre o email</li>
+                <li><strong>Ver Estado:</strong> Activo/Inactivo</li>
+                <li><strong>Tareas:</strong> Completadas y pendientes por operario</li>
+                <li><strong>Último Acceso:</strong> Cuándo usó el sistema por última vez</li>
+            </ul>
+        </div>
+
+        <h3>4.3 Acciones sobre Operarios</h3>
+        <ul>
+            <li>✏️ <strong>Editar:</strong> Modificar información del operario</li>
+            <li>🗑️ <strong>Eliminar:</strong> Desactivar cuenta</li>
+            <li>🔄 <strong>Cambiar Estado:</strong> Activar/desactivar temporalmente</li>
+        </ul>
+    </div>
+
+    <div class="section">
+        <h2>5. Exportación de Datos</h2>
+        <p>Genere reportes en formato CSV para análisis externo.</p>
+
+        <h3>5.1 Exportar Registros del Equipo</h3>
+        <div class="feature-box">
+            <p><strong>Pasos:</strong></p>
+            <ol>
+                <li>Haga clic en "Exportar Datos" en Acciones Rápidas</li>
+                <li>El archivo CSV se descargará automáticamente</li>
+                <li>El nombre incluye la fecha: registros_equipo_YYYY-MM-DD.csv</li>
+            </ol>
+        </div>
+
+        <h3>5.2 Contenido del CSV</h3>
+        <p>El archivo exportado incluye:</p>
+        <ul>
+            <li>ID del registro</li>
+            <li>Nombre de la plantilla</li>
+            <li>Operario que completó el registro</li>
+            <li>Estado actual</li>
+            <li>Fecha de creación</li>
+            <li>Fecha de última actualización</li>
+        </ul>
+
+        <div class="info-box">
+            <strong>Usos del CSV:</strong>
+            <ul>
+                <li>Análisis en Excel o Google Sheets</li>
+                <li>Reportes personalizados</li>
+                <li>Auditorías internas</li>
+                <li>Respaldo de información</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>6. Acciones Rápidas</h2>
+        <p>Accesos directos a funciones frecuentes:</p>
+
+        <div class="feature-box">
+            <h3>👥 Gestionar Operarios</h3>
+            <p>Acceso directo a la gestión de su equipo. Muestra el número total de operarios.</p>
+        </div>
+
+        <div class="feature-box">
+            <h3>📋 Revisar Registros</h3>
+            <p>Ver registros pendientes de revisión. Muestra el número de pendientes.</p>
+        </div>
+
+        <div class="feature-box">
+            <h3>📥 Exportar Datos</h3>
+            <p>Descarga inmediata del CSV con todos los registros del equipo.</p>
+        </div>
+
+        <div class="feature-box">
+            <h3>📊 Análisis de Equipo</h3>
+            <p>Ver todos los registros del equipo (aprobados, pendientes, rechazados).</p>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>7. Actividad Reciente</h2>
+        <p>La sección "Actividad Reciente del Equipo" muestra los últimos registros procesados:</p>
+        <ul>
+            <li>Título del formulario</li>
+            <li>Estado actual</li>
+            <li>Fecha y hora del evento</li>
+        </ul>
+        <p>Esto le permite monitorear en tiempo real la actividad de su equipo.</p>
+    </div>
+
+    <div class="section">
+        <h2>8. Mejores Prácticas</h2>
+
+        <div class="feature-box">
+            <h3>📋 Revisión de Registros</h3>
+            <ul>
+                <li>Revisar registros pendientes al menos 2 veces al día</li>
+                <li>Priorizar registros más antiguos primero</li>
+                <li>Verificar todos los campos antes de aprobar</li>
+                <li>Proporcionar retroalimentación clara al rechazar</li>
+                <li>Mantener tiempo de respuesta menor a 2 horas</li>
+            </ul>
+        </div>
+
+        <div class="feature-box">
+            <h3>👥 Gestión de Equipo</h3>
+            <ul>
+                <li>Monitorear diariamente el último acceso de operarios</li>
+                <li>Verificar que todos completen sus tareas asignadas</li>
+                <li>Comunicar expectativas y estándares claramente</li>
+                <li>Reconocer el buen desempeño del equipo</li>
+                <li>Capacitar a operarios en procedimientos nuevos</li>
+            </ul>
+        </div>
+
+        <div class="feature-box">
+            <h3>📊 Reportes y Análisis</h3>
+            <ul>
+                <li>Exportar datos semanalmente para análisis</li>
+                <li>Identificar tendencias en tipos de errores</li>
+                <li>Compartir estadísticas con el equipo</li>
+                <li>Establecer metas de mejora continua</li>
+                <li>Documentar lecciones aprendidas</li>
+            </ul>
+        </div>
+
+        <div class="success-box">
+            <h3>✅ Control de Calidad</h3>
+            <ul>
+                <li>Verificar cumplimiento de procedimientos estándar</li>
+                <li>Asegurar precisión en datos de temperatura, tiempo, etc.</li>
+                <li>Confirmar que las observaciones sean detalladas</li>
+                <li>Validar que se completen todos los campos requeridos</li>
+                <li>Rechazar registros con datos inconsistentes</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>9. Verificación de Datos</h2>
+        <p>✅ <strong>Todos los datos mostrados provienen de la base de datos en tiempo real</strong></p>
+
+        <div class="info-box">
+            <h3>Fuentes Verificadas:</h3>
+            <ul>
+                <li>Dashboard: Métricas calculadas desde registros reales</li>
+                <li>Registros Pendientes: Filtrados por estado "submitted"</li>
+                <li>Mi Equipo: Operarios asignados a este supervisor</li>
+                <li>Actividad Reciente: Últimos 10 registros procesados</li>
+                <li>Exportación CSV: Datos directos de la base de datos</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>10. Soporte</h2>
+        <div class="feature-box">
+            <p>Para asistencia técnica o preguntas:</p>
+            <ul>
+                <li>Contacte a su regente asignado</li>
+                <li>Email: soporte@innovacion-alimentaria.com</li>
+                <li>Teléfono: +506 2222-2222</li>
+            </ul>
+        </div>
+    </div>
+
+    <footer style="margin-top: 60px; padding: 30px; text-align: center; background: white; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
+        <p><strong>Sistema de Innovación Alimentaria</strong></p>
+        <p>Guía del Supervisor - Versión 1.0</p>
+        <p>© 2025 - Todos los derechos reservados</p>
+        <p style="margin-top: 20px; font-size: 0.9em; color: #666;">
+            Generado con Claude Code
+        </p>
+    </footer>
+</body>
+</html>
